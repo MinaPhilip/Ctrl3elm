@@ -6,8 +6,24 @@ body{
     min-height: 100vh;
 }
 
+/* for animated background  */
+#vanta-bg{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;        
+    pointer-events: none; 
+}
+
+
+
 
 /* Nav bar  */
+.nav-container{
+    padding-top: 1rem;
+}
 nav{
     display: flex;
     align-items: center;
@@ -17,7 +33,6 @@ nav{
     margin: 0 auto;
     top: 0;
     right: 0;
-    margin-top: 1rem;
 }
 .dash-nav-links{
     display: flex;
@@ -84,10 +99,12 @@ nav{
 .schedule table{
     width: 70%;
     min-height: 70vh;
+    overflow: hidden;
 }
 .schedule table tr,th,td{
     border: 1px solid #444444;
     font-size: 1.5rem;
+    /* border-radius: 16px; */
 }
 .schedule td{
     text-align: center;
@@ -121,3 +138,45 @@ nav{
     margin-right: 0.4rem;
 }
 
+
+
+/* Courses part */
+.courses{
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-top: 1rem;
+    
+}
+.registered-courses , .exploreCourses{
+    display: flex;
+    flex-direction: column;
+    width: 40%;
+    padding: 10px 40px;
+    flex-wrap: wrap;
+    max-height: 90vh;
+}
+.course-box-heading{
+    text-align: center;
+    font-size: 1.5rem;
+    color: #FF7A00;
+}
+.course-card{
+    display: flex;
+    flex-direction: column;
+    width: 30%;
+    min-width: 200px;
+    padding: 1rem 2rem;
+}
+.course-card img{
+    width: 90%;
+    align-self: center;
+    border-radius: 20px;
+    
+}
+.coursesCardsContainer{
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 20px;
+}
