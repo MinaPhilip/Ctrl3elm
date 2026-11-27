@@ -15,15 +15,21 @@
     <!-- Navigation Part  -->
     <section class="nav-container">
         <nav class="glass-card">
-            <div class="dash-nav-links">
-                <a href="#" id="ScheduleBTN">Schedule</a>
+            <div class="dash-nav-links" id="navLinks">
+                <a href="#" id="ScheduleBTN" class="dNav-active">Schedule</a>
                 <a href="#" id="coursesBTN">Courses</a>
                 <a href="#" id="focusBTN">Focus session</a>
             </div>
             <div class="dash-profile-nav glass-card">
                 <img src="Images/profile_pic.png" alt="Profile_pic">
                 <h6>User Name</h6>
-                <i class="fa-solid fa-gear"></i>
+                <i class="fa-solid fa-gear" id="settingsIcon"></i>
+                <div class="settingsContainer">
+                    <div class="settings-nav disappear" id="settingsBox">
+                        <label for="Animation">Darkmode </label>
+                        <input type="checkbox" name="Animations" id="darkToggle" checked>
+                    </div>
+                </div>
             </div>
         </nav>
     </section>
@@ -110,58 +116,42 @@
 
 
     <!-- Focus Session -->
-    <section class="Focus" id="Focus">
+    <section class="Focus disappear" id="Focus">
+        <!-- Pomodoro Timer Card -->
+        <div class="timer glass-card">
+            <h3 class="timer-title">Pomodoro Timer</h3>
+            <p class="timer-display">
+                <span id="TimerHours">00</span>:<span id="TimerMins">25</span>:<span id="TimerSecs">00</span>
+            </p>
+            <div class="timer-btns-container">
+                <button class="timer-btn btn-start" id="pomodoroStartBtn">Start</button>
+                <button class="timer-btn btn-utility" id="pomodoroEditBtn">Edit</button>
+                <button class="timer-btn btn-stop" id="pomodoroStopBtn">Stop</button>
+            </div>
+        </div>
+        <audio id="alarmSound" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3" preload="auto"></audio>
+
+        <!-- Stopwatch Card -->
+        <div class="stopwatch glass-card">
+            <h3 class="timer-title">Stop Watch</h3>
+            <p class="timer-display">
+                <span id="swHours">00</span>:<span id="swMins">00</span>:<span id="swSecs">00</span>
+            </p>
+            <div class="timer-btns-container">
+                <button class="timer-btn btn-start" id="swStartBtn">Start</button>
+                <button class="timer-btn btn-utility" id="swResetBtn">Reset</button>
+                <button class="timer-btn btn-stop" id="swStopBtn">Stop</button>
+            </div>
+        </div>
 
     </section>
 
 
     <script src="Scripts/dashboard.js"></script>
 
-    <!-- For background animation  -->
-     <!-- Halo animation -->
-    <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r121/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.halo.min.js"></script>
-    <script>
-        var setVanta = ()=>{
-        if (window.VANTA) window.VANTA.HALO({
-        el: "body",
-        mouseControls: true,
-        touchControls: true,
-        gyroControls: false,
-        minHeight: 200.00,
-        minWidth: 200.00,
-        amplitudeFactor: 2.00,
-        size: 0.8
-        })
-        }
-        setVanta()
-        // _strk.push(function() {
-        // setVanta()
-        // window.edit_page.Event.subscribe( "Page.beforeNewOneFadeIn", setVanta )
-        // })
-    </script> -->
 
 
-    <!-- Another animaiton -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r121/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.cells.min.js"></script>
-    <script>
-        var setVanta = ()=>{
-        if (window.VANTA) window.VANTA.CELLS({
-        el: "#vanta-bg",
-        mouseControls: true,
-        touchControls: true,
-        gyroControls: false,
-        minHeight: 200.00,
-        minWidth: 200.00,
-        scale: 1.00,
-        color1: 0x41b5e,
-        color2: 0x933515,
-        size: 1.80
-        })
-        }
-        setVanta()
-</script>
-</script>
+
+
 </body>
 </html>

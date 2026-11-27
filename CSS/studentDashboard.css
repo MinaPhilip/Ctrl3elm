@@ -4,6 +4,7 @@ body{
     padding: 0;
     scroll-behavior: smooth;
     min-height: 100vh;
+    transition: 0.5s ease;
 }
 
 /* for animated background  */
@@ -16,8 +17,20 @@ body{
     z-index: -1;        
     pointer-events: none; 
 }
-
-
+body.lightMode .dNav-active {
+    color: #0B132B !important;
+    border: 1px solid #0B132B !important;
+    background-color: #7e9aed49 !important;
+}
+body.lightMode .timer-btns-container button:hover{
+    background-color: #0B132B;
+}
+body.lightMode .stopwatch p{
+    color: #000;
+}
+body.lightMode  .timer p{
+    color: #000;
+}
 
 
 /* Nav bar  */
@@ -33,6 +46,7 @@ nav{
     margin: 0 auto;
     top: 0;
     right: 0;
+    z-index: 100000;
 }
 .dash-nav-links{
     display: flex;
@@ -42,18 +56,28 @@ nav{
 .dash-nav-links a{
     text-decoration: none;
     font-size: 1.4rem;
-    color: #FF7A00;
-    border: 1px solid #FF7A00;
+    color: #fff;
+    border: 1px solid #fff;
     background-color: rgba(255, 255, 255, 0.1);
     padding: 5px 9%;
     font-weight: 500;
     border-radius: 15px;
     transition: 0.5s ease;
 }
+.darkColors-for-nav{
+    color: #252526 !important;
+    border: 1px solid #252526 !important;
+}
 .dash-nav-links a:hover{
-    color: #E65100;
-    border: 1px solid #E65100;
-    background-color: #725e52a7;
+    color: #15b4ba;
+    border: 1px solid #15b4ba;
+    background-color: #98e0f04c;
+    transition: 0.5s ease;
+}
+.dNav-active{
+    color: #17d8df !important;
+    border: 1px solid #17d8df !important;
+    background-color: #98e0f04c !important;
     transition: 0.5s ease;
 }
 .dash-profile-nav{
@@ -83,6 +107,24 @@ nav{
 .dash-profile-nav i:hover{
     background-color: #8a8a8aca;
 }
+/* nav settings */
+.settings-nav{
+    position: absolute;
+    top: 60px;
+    right: 5%;
+    min-height: 50px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.281);
+    backdrop-filter: blur(60px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+.settings-nav label{
+    color: #252526;
+    font-weight: 500;
+}
 
 
 
@@ -102,13 +144,13 @@ nav{
     overflow: hidden;
 }
 .schedule table tr,th,td{
-    border: 1px solid #444444;
+    border: 1px solid #000;
     font-size: 1.5rem;
     /* border-radius: 16px; */
 }
 .schedule td{
     text-align: center;
-    color: #94A3B8;
+    color: #FF7A00;
 }
 .schedule th{
     color: #E65100;
@@ -180,3 +222,52 @@ nav{
     flex-wrap: wrap;
     gap: 20px;
 }
+
+
+/* Focus part  */
+.Focus{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    margin-top: 1rem;
+}
+.timer , .stopwatch{
+    display: flex;
+    flex-direction: column;
+    width: 40%;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+.timer h3 , .stopwatch h3{
+    color: #E65100;
+    font-size: 1.5rem;
+}
+.timer p , .stopwatch p{
+    font-size: 3rem;
+    color: #F8FAFC ;
+}
+.timer-btns-container{
+    display: flex;
+    flex-direction: row;
+}
+.timer-btns-container button{
+    padding: 6px 16px;
+    border-radius: 10px;
+    margin-right: 1rem;
+    font-size: 1.5rem;
+    font-weight: 500;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    cursor: pointer;
+    background-color: #1e293b;
+    color: #94a3b8;
+    border: 1px solid #94a3b8;
+    transition: all 0.2s ease-in-out;
+}
+
+.timer-btns-container button:hover{
+    background-color: #07444a51;
+}
+
+
