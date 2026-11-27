@@ -15,6 +15,10 @@
 * {
     box-sizing: border-box;
 }
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
 
 body {
     position: relative;
@@ -109,10 +113,10 @@ background-color: var(--slate-blue);
 }
 .courses {
     display: grid;
-    grid-template-columns: repeat(5, minmax(280px, 200px));
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
 justify-content: center;
 gap: 30px;
-    padding: 40px 10%;
+    padding: 40px 5%;
 
 }
 
@@ -120,11 +124,16 @@ gap: 30px;
     background-color: var(--slate-blue);
     border: 2px solid var(--cool-gray);
     border-radius: 20px;
-
+display: flex;
+flex-wrap: wrap;
+justify-content: center;
     padding: 30px;
     min-height: 380px;
-
+gap: 20px;
+width: 100%;
     cursor: pointer;
+
+    max-width: 300px;
 }
 .card p {
     color: var(--cool-gray);
