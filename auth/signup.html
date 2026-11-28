@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B132B">
+  <title>Create account | Ctrl3elm</title>
+ 
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="ambient ambient-three"></div>
+  <main class="auth-layout signup-layout">
+    <section class="brand-panel">
+      <a class="brand" href="login.html" aria-label="Ctrl3elm home">
+    <img src="/auth/logo.png" alt="Ctrl3elm Logo" class="brand-logo">
+    </a>
+      <p class="brand-kicker">EDUCATIONAL TECHNOLOGY</p>
+      <div class="brand-copy">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> START YOUR JOURNEY</span>
+        <h1>Your next chapter<br>starts <span>here.</span></h1>
+        <p>Build better study habits and keep everything you need in one place.</p>
+      </div>
+      <div class="feature-glass">
+        <span class="feature-icon">✦</span>
+        <div><strong>Everything in sync</strong><small>Courses · Planning · Practice</small></div>
+      </div>
+      <div class="brand-footer">© 2026 Ctrl3elm. Built for curious minds.</div>
+    </section>
+
+    <section class="form-panel">
+      <div class="glass-card signup-card">
+    <a class="brand" href="login.html" aria-label="Ctrl3elm home">
+    <img src="/auth/logo.png" alt="Ctrl3elm Logo" class="brand-logo">
+    </a>
+        <div class="form-heading">
+          <span class="eyebrow">JOIN CTRL3ELM</span>
+          <h2>Create your account</h2>
+          <p>It only takes a minute to get started.</p>
+        </div>
+
+        <form id="signupForm" class="auth-form">
+          <div class="two-fields">
+            <div>
+              <label for="fullName">Full name</label>
+              <div class="input-wrap">
+                <span class="field-icon">♙</span>
+                <input id="fullName" name="fullName" type="text" placeholder="Your name" autocomplete="name" required>
+              </div>
+            </div>
+            <div>
+              <label for="username">Username</label>
+              <div class="input-wrap">
+                <span class="field-icon">@</span>
+                <input id="username" name="username" type="text" placeholder="Choose a username" required minlength="3">
+              </div>
+            </div>
+          </div>
+
+          <label for="signupEmail">Email address</label>
+          <div class="input-wrap">
+            <span class="field-icon">✉</span>
+            <input id="signupEmail" name="email" type="email" placeholder="name@example.com" autocomplete="email" required>
+          </div>
+
+          <label for="signupPassword">Password</label>
+          <div class="input-wrap">
+            <span class="field-icon">⌑</span>
+            <input id="signupPassword" name="password" type="password" placeholder="Create a password" autocomplete="new-password" required minlength="8">
+            <button class="password-toggle" type="button" aria-label="Show password" data-toggle="signupPassword">Show</button>
+          </div>
+          <div class="password-hint">Use at least 8 characters.</div>
+
+          <label class="check-label terms"><input type="checkbox" id="terms" required> <span>I agree to the <a href="#" class="text-link">Terms of Service</a> and <a href="#" class="text-link">Privacy Policy</a>.</span></label>
+
+          <button class="primary-btn" type="submit">Create account <span>→</span></button>
+          <p class="form-feedback" id="signupFeedback" aria-live="polite"></p>
+        </form>
+
+        <p class="switch-auth">Already have an account? <a href="login.html">Sign in</a></p>
+        <div class="secure-note"><span class="lock">⌑</span> Your learning space, protected.</div>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

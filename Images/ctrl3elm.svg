@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2172" height="724" viewBox="0 0 2172 724">
+  <title>ctrl3elm — Educational Technology</title>
+  <desc>Vector logo with an orange graduation-cap and stylized number three symbol, boxed ctrl wordmark, orange 3, white elm, and educational technology tagline. Transparent background.</desc>
+  <defs>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF8A00"/>
+      <stop offset="0.55" stop-color="#FF6500"/>
+      <stop offset="1" stop-color="#E65100"/>
+    </linearGradient>
+    <linearGradient id="orangeLight" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FF9A16"/>
+      <stop offset="1" stop-color="#F45100"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Symbol: graduation cap + stylized 3 -->
+  <g transform="translate(95 88)">
+    <!-- cap -->
+    <path d="M35 137 L278 12 L501 111 L258 235 Z" fill="url(#orangeLight)"/>
+    <path d="M75 153 L257 246 L457 142 L278 54 Z" fill="#FF7900" opacity=".18"/>
+    <path d="M75 153 L75 286 Q75 304 93 304 Q111 304 111 286 L111 171" fill="#F45B00"/>
+    <path d="M65 286 Q93 269 121 286 L121 312 Q93 336 65 312 Z" fill="#F45B00"/>
+
+    <!-- sculpted numeral 3 -->
+    <path d="M285 210
+      C333 164 387 142 447 142
+      C526 142 576 188 576 251
+      C576 295 550 328 509 350
+      C562 369 598 409 598 466
+      C598 546 531 600 434 600
+      C356 600 294 567 248 511
+      L324 438
+      C352 477 390 496 432 496
+      C470 496 493 480 493 453
+      C493 425 469 409 430 409
+      L356 409 L356 335 L430 335
+      C465 335 485 319 485 293
+      C485 269 465 254 435 254
+      C394 254 355 272 323 302 Z"
+      fill="url(#orange)"/>
+    <path d="M324 438 C353 477 390 496 432 496 C470 496 493 480 493 453
+      C493 425 469 409 430 409 L356 409 L356 335"
+      fill="none" stroke="#FF9A16" stroke-width="10" stroke-linecap="round" opacity=".28"/>
+  </g>
+
+  <!-- Divider -->
+  <path d="M715 190 V535" stroke="#94A3B8" stroke-width="5" opacity=".9"/>
+
+  <!-- ctrl outlined container -->
+  <rect x="785" y="166" width="590" height="290" rx="58" ry="58"
+        fill="none" stroke="#F8FAFC" stroke-width="13"/>
+
+  <!-- Wordmark -->
+  <g font-family="Montserrat, Poppins, Arial, sans-serif" font-weight="700">
+    <text x="824" y="403" font-size="236" letter-spacing="-12" fill="#F8FAFC">ctrl</text>
+    <text x="1394" y="405" font-size="246" letter-spacing="-13" fill="url(#orange)">3</text>
+    <text x="1544" y="403" font-size="236" letter-spacing="-10" fill="#F8FAFC">elm</text>
+  </g>
+
+  <!-- Tagline -->
+  <text x="790" y="548" font-family="Montserrat, Poppins, Arial, sans-serif"
+        font-size="57" font-weight="500" letter-spacing="17" fill="#94A3B8">
+    EDUCATIONAL TECHNOLOGY
+  </text>
+</svg>
