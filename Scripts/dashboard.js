@@ -234,10 +234,11 @@ closeBTN.addEventListener("click" , () => {
 
 
 // For changing the currunt video video
-let allVideos = document.querySelectorAll(".videoCard");
 function changeVideo(event){
     let selected = event.target.closest(".videoCard");
+    if(!selected) return;
     let vid = document.getElementById("empededVid");
+    let allVideos = document.querySelectorAll(".videoCard");
     allVideos.forEach(video => {
         video.classList.remove("active");
     })
@@ -246,3 +247,16 @@ function changeVideo(event){
     vid.setAttribute("src" , src)
 }
 playList.addEventListener("click" , changeVideo);
+
+
+// for minimize button in mobile version
+let minBTN = document.getElementById("minimizeButton");
+let maxBTN = document.getElementById("maxmize");
+minBTN.addEventListener("click" , ()=>{
+    playList.classList.add("disappear");
+    maxBTN.classList.remove("disappear");
+})
+maxBTN.addEventListener("click" , ()=>{
+    playList.classList.remove("disappear");
+    maxBTN.classList.add("disappear");
+})

@@ -110,6 +110,8 @@ nav{
 /* nav settings */
 .settings-nav{
     position: absolute;
+    display: flex;
+    flex-direction: column;
     top: 60px;
     right: 5%;
     min-height: 50px;
@@ -125,7 +127,26 @@ nav{
     color: #252526;
     font-weight: 500;
 }
-
+.settings-nav a{
+    text-decoration: none;
+    color: rgb(108, 4, 4);
+    background-color: rgba(99, 2, 2, 0.249);
+    border: 1px solid rgb(99, 2, 2);
+    padding: 3px 5px;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+.settings-nav a:hover{
+    background-color: rgba(96, 31, 31, 0.514);
+    transition: 0.2s ease;
+}
+.settings-nav i{
+    user-select: none;
+    color: rgb(99, 2, 2);
+}
+.settings-nav i:hover{
+    background-color: transparent;
+}
 
 
 
@@ -197,7 +218,6 @@ nav{
     width: 40%;
     padding: 10px 40px;
     flex-wrap: wrap;
-    max-height: 90vh;
 }
 .course-box-heading{
     text-align: center;
@@ -256,7 +276,7 @@ nav{
     -webkit-overflow-scrolling: touch;
     top: 0;
     right: 0;
-    z-index: 1001;
+    z-index: 1002;
     height: 100%;
     box-shadow: -10px 0 20px #040404a2;
     display: flex;
@@ -317,6 +337,23 @@ nav{
 }
 #PlayListCloseBTN:hover{
     background-color: rgba(99, 2, 2, 0.588);
+    transition: 0.2s ease;
+}
+#minimizeButton{
+    display: none;
+}
+#maxmize{
+    font-size: 1rem;
+    position: fixed;
+    top: 10px;
+    width: 50%;
+    align-self: center;
+    cursor: pointer;
+    padding: 5px 8px;
+    border-radius: 10px;
+    border: 1px solid rgb(244, 119, 2);
+    color: rgb(244, 119, 2);
+    background-color: rgba(99, 54, 2, 0.247);
     transition: 0.2s ease;
 }
 .curruntPLayedVideo{
@@ -394,4 +431,78 @@ nav{
     background-color: #07444a51;
 }
 
+
+/* Media quiries  */
+/* for phones */
+@media(max-width: 768px){
+    nav{
+        flex-direction: column-reverse;
+        padding: 10px;
+        margin: 0 auto;
+    }
+    .dash-nav-links{
+        flex-direction: column;
+        gap: 20px;
+    }
+    .settings-nav label{
+        font-size: 1.5rem;
+    }
+
+    .schedule{
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 380px;
+        gap: 20px;
+    }
+    .schedule table{
+        max-width: 90%;
+        max-height: 50vh;
+        padding: 0;
+    }
+    .schedule tr,th,td{
+        font-size: 0.8rem;
+    }
+
+    .to-do-list{
+        width: 80%;
+    }
+
+
+    .courses{
+        flex-direction: column;
+        align-items: center;
+        width: 380px;
+        gap: 20px;
+    }
+
+    .registered-courses , .exploreCourses{
+        width: 70%;
+        max-height: fit-content;
+    }
+
+    .curruntPLayedVideo{
+        width: 280px;
+        height: 157px;
+        z-index: 1000;
+    }
+    #minimizeButton{
+        display: block;
+        width: 10%;
+        position: relative;
+        bottom: 25px;
+    }
+    .coursePlayList{
+        width: 50%;
+    }
+
+    .Focus{
+        flex-direction: column;
+        gap: 20px;
+        align-items: center;
+    }
+    .timer , .stopwatch{
+        width: 80%;
+    }
+}   
 

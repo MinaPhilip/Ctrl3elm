@@ -27,8 +27,11 @@
                 <i class="fa-solid fa-gear" id="settingsIcon"></i>
                 <div class="settingsContainer">
                     <div class="settings-nav disappear" id="settingsBox">
-                        <label for="Animation">Darkmode </label>
-                        <input type="checkbox" name="Animations" id="darkToggle" checked>
+                        <div>
+                            <label for="Animation">Darkmode </label>
+                            <input type="checkbox" name="Animations" id="darkToggle" checked>
+                        </div>
+                        <a href="#">Log out <i class="fa-solid fa-right-from-bracket"></i></a>
                     </div>
                 </div>
             </div>
@@ -89,7 +92,7 @@
                     <button class="viewCourseBTN">View Course</button>
                 </div>
                 <div class="course-card glass-card">
-                    <img src="Images/data_base_course.jpe" alt="Course_Image">
+                    <img src="Images/data_mining_course.jpe" alt="Course_Image">
                     <h3>Data mining</h3>
                     <p>Learn how to manage data bases with fundemtal concepts of data.</p>
                     <button class="viewCourseBTN">View Course</button>
@@ -110,6 +113,7 @@
         <div class="viewCourseContainer disappear" id="viewCourseContainer">
             <div class="coursePlayList disappear" id="coursePlayList">
                 <button id="PlayListCloseBTN">Close</button>
+                <button id="minimizeButton">-</button>
                 <h3 id="coursePlayName">Course Name</h3>
                 <div class="videoCard active" id="vid1">
                     <i class="fa-solid fa-video"></i>
@@ -123,6 +127,7 @@
                 </div>
             </div>
             <div class="curruntPLayedVideo glass-card disappear" id="curruntVid">
+                <button id="maxmize" class="disappear">Side</button>
                 <iframe width="560" height="315" src="https://www.youtube.com/embed/YgyaWpa_6C8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen id="empededVid"></iframe>
             </div>
         </div>
