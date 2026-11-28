@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 </head>
 <body>
+
     <!-- Element for animated background -->
     <div class="vanta-bg" id="vanta-bg"></div>
 
@@ -76,19 +77,22 @@
             <h2 class="course-box-heading">Your courses </h2>
             <div class="coursesCardsContainer">
                 <div class="course-card glass-card">
-                    <img src="Images/background_placeholder.jpe" alt="Course_Image">
-                    <h3>Course Name</h3>
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. A, accusamus!</p>
+                    <img src="Images/web_dev_course.jpe" alt="Course_Image">
+                    <h3>Web Development</h3>
+                    <p>Learn how to make webpages and websites from scratch.</p>
+                    <button class="viewCourseBTN">View Course</button>
                 </div>
                 <div class="course-card glass-card">
-                    <img src="Images/background_placeholder.jpe" alt="Course_Image">
-                    <h3>Course Name</h3>
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. A, accusamus!</p>
+                    <img src="Images/data_base_course.jpe" alt="Course_Image">
+                    <h3>Data Base</h3>
+                    <p>Learn how to manage data bases with fundemtal concepts of data.</p>
+                    <button class="viewCourseBTN">View Course</button>
                 </div>
                 <div class="course-card glass-card">
-                    <img src="Images/background_placeholder.jpe" alt="Course_Image">
-                    <h3>Course Name</h3>
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. A, accusamus!</p>
+                    <img src="Images/data_base_course.jpe" alt="Course_Image">
+                    <h3>Data mining</h3>
+                    <p>Learn how to manage data bases with fundemtal concepts of data.</p>
+                    <button class="viewCourseBTN">View Course</button>
                 </div>
             </div>
         </div>
@@ -99,17 +103,27 @@
                     <img src="Images/background_placeholder.jpe" alt="Course_Image">
                     <h3>Course Name</h3>
                     <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. A, accusamus!</p>
+                    <button>Add Course</button>
                 </div>
-                <div class="course-card glass-card">
-                    <img src="Images/background_placeholder.jpe" alt="Course_Image">
-                    <h3>Course Name</h3>
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. A, accusamus!</p>
+            </div>
+        </div>
+        <div class="viewCourseContainer disappear" id="viewCourseContainer">
+            <div class="coursePlayList disappear" id="coursePlayList">
+                <button id="PlayListCloseBTN">Close</button>
+                <h3 id="coursePlayName">Course Name</h3>
+                <div class="videoCard active" id="vid1">
+                    <i class="fa-solid fa-video"></i>
+                    <h5>Video one</h5>
+                    <p>Lorem ipsum, dolor sit amet consectetur adipisicing.</p>
                 </div>
-                <div class="course-card glass-card">
-                    <img src="Images/background_placeholder.jpe" alt="Course_Image">
-                    <h3>Course Name</h3>
-                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. A, accusamus!</p>
+                <div class="videoCard" id="vid2">
+                    <i class="fa-solid fa-video"></i>
+                    <h5>Video two</h5>
+                    <p>Lorem ipsum, dolor sit amet consectetur adipisicing.</p>
                 </div>
+            </div>
+            <div class="curruntPLayedVideo glass-card disappear" id="curruntVid">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/YgyaWpa_6C8" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen id="empededVid"></iframe>
             </div>
         </div>
     </section>

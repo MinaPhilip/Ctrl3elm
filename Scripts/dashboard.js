@@ -162,4 +162,87 @@ swResetBtn.addEventListener("click", () => {
 }); 
 
 
-// For sound after timer finishes
+
+
+//Courses data base object
+let coursesDataBase = {
+    "Web Development" : [
+    {title: "API" , desc: "Learn how to make an fake API key for learning" , url:"https://www.youtube.com/embed/YgyaWpa_6C8"},
+    {title: "HTML & css basics" , desc: "Learn how to make webpages from scratch." , url:"https://www.youtube.com/embed/LSIlFrB1TZU?si=Nj7cgsyjYcOnBIBD"}
+    ],
+
+    "Data Base" : [
+    {title: "Intro to DB" , desc: "Introduction to how to solve databases" , url:"https://www.youtube.com/embed/ZixbViadUpg?si=-t9mHQbwEpzL5UVV"},
+    {title: "Query language" , desc: "Learn How to use query language" , url:"https://www.youtube.com/embed/xlkmrA2mFjg?si=ZyeSkW8X4XKD7b7u"}
+    ],
+
+    "Data mining" : [
+        {title: "Lectures 1&2" , desc: "Intro to data mining" , url: "https://www.youtube.com/embed/wYfStX0ZdIQ?si=35x288iywTmyoXCR"},
+        {title: "Lectures 3&4" , desc: "Intro to data mining" , url: "https://www.youtube.com/embed/jfmtdCl0Tqk?si=jn3LOvoKR1gXhz7o"},
+        {title: "Data Mining Genetic algorithm" , desc: "Lecture 8" , url: "https://www.youtube.com/embed/ccULLQ5J76Q?si=8Sh3rsZT97swa6G2"},
+        {title: "Data Ware House part 1" , desc: "Lecture 9" , url: "https://www.youtube.com/embed/kjmcIk2yTrQ?si=YpGzPBmmi1jD2vB_"},
+        {title: "Data ware house building" , desc: "Lecture 10" , url: "https://www.youtube.com/embed/ihEPxRD85_I?si=3O6geG-RaYAqkm2M"}
+    ]
+}
+
+// For courses btns
+let courseCards = document.querySelectorAll(".course-card");
+let playList = document.getElementById("coursePlayList");
+let curruntVid = document.getElementById("curruntVid");
+let playName = document.getElementById("coursePlayName");
+let coursesContanier = document.getElementById("viewCourseContainer");
+function viewCourse(event){
+    if(event.target.classList.contains("viewCourseBTN")){
+        let currentCard = event.target.closest(".course-card");
+        let courseTitle = currentCard.querySelector("h3").textContent.trim();
+        playName.textContent = courseTitle;
+        playList.classList.remove("disappear");
+        curruntVid.classList.remove("disappear");
+        coursesContanier.classList.remove("disappear");
+        let videosForThisCourse = coursesDataBase[courseTitle];
+        let existingCards = playList.querySelectorAll(".videoCard");
+        existingCards.forEach(card => card.remove());
+        videosForThisCourse.forEach((video, index) => {
+                let cardHtml = `
+                    <div class="videoCard ${index === 0 ? 'active' : ''}" data-video-url="${video.url}">
+                        <i class="fa-solid fa-video"></i>
+                        <h5>${video.title}</h5>
+                        <p>${video.desc}</p>
+                    </div>
+                `;
+                playList.insertAdjacentHTML('beforeend', cardHtml);
+            });
+            let Curruntvid = document.getElementById("empededVid");
+            Curruntvid.setAttribute("src", videosForThisCourse[0].url);
+    }
+}
+courseCards.forEach(card => {
+    card.addEventListener("click", viewCourse);
+});
+
+// For close button
+let closeBTN = document.getElementById("PlayListCloseBTN");
+closeBTN.addEventListener("click" , () => {
+    if(window.confirm("Course will be closed. Are you sure ?") === true){
+        playList.classList.add("disappear");
+        curruntVid.classList.add("disappear");
+        coursesContanier.classList.add("disappear");
+    }
+})
+
+
+
+
+// For changing the currunt video video
+let allVideos = document.querySelectorAll(".videoCard");
+function changeVideo(event){
+    let selected = event.target.closest(".videoCard");
+    let vid = document.getElementById("empededVid");
+    allVideos.forEach(video => {
+        video.classList.remove("active");
+    })
+    selected.classList.add("active");
+    let src = selected.getAttribute("data-video-url");
+    vid.setAttribute("src" , src)
+}
+playList.addEventListener("click" , changeVideo);

@@ -46,7 +46,7 @@ nav{
     margin: 0 auto;
     top: 0;
     right: 0;
-    z-index: 100000;
+    z-index: 999;
 }
 .dash-nav-links{
     display: flex;
@@ -186,13 +186,14 @@ nav{
 .courses{
     display: flex;
     justify-content: space-around;
-    align-items: center;
+    align-items: flex-start;
     margin-top: 1rem;
-    
 }
 .registered-courses , .exploreCourses{
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
     width: 40%;
     padding: 10px 40px;
     flex-wrap: wrap;
@@ -200,6 +201,7 @@ nav{
 }
 .course-box-heading{
     text-align: center;
+    margin: 20px auto;
     font-size: 1.5rem;
     color: #FF7A00;
 }
@@ -212,9 +214,32 @@ nav{
 }
 .course-card img{
     width: 90%;
+    height: 40%;
     align-self: center;
     border-radius: 20px;
     
+}
+.course-card h3{
+    color: #1E2A44;
+}
+.course-card button{
+    width: 80%;
+    align-self: center;
+    border-radius: 10px;
+    font-size: 1.3rem;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    cursor: pointer;
+    background-color: #1e293b;
+    color: #94a3b8;
+    border: 1px solid #94a3b8;
+    padding: 5px 8px;
+    transition: 0.2s ease;
+}
+.course-card button:hover{
+    background-color: #0B132B;
+    transition: 0.2s ease;
 }
 .coursesCardsContainer{
     display: flex;
@@ -222,6 +247,105 @@ nav{
     flex-wrap: wrap;
     gap: 20px;
 }
+/* Courses play list  */
+.coursePlayList{
+    background-color: #0B132B;
+    padding: 20px;
+    position: fixed;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    top: 0;
+    right: 0;
+    z-index: 1001;
+    height: 100%;
+    box-shadow: -10px 0 20px #040404a2;
+    display: flex;
+    flex-direction: column;
+}
+.coursePlayList h3{
+    color: #FF7A00;
+    font-size: 1.5rem;
+    text-align: center;
+}
+.videoCard{
+    display: flex;
+    flex-direction: column;
+    padding: 5px 10px;
+    margin-bottom: 1rem;
+    user-select: none;
+    cursor: pointer;
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    transition: 0.2s ease;
+}
+.videoCard:hover{
+    background-color: rgba(255, 255, 255, 0.352);
+    transition: 0.2s ease;
+    
+}
+.videoCard h5{
+    color: #F8FAFC;
+    font-size: 1rem;
+    font-weight: 200;
+}
+.videoCard p{
+    color: #94A3B8;
+}
+.videoCard i{
+    color: #15b4ba;
+    font-size: 2rem;
+    align-self: center;
+}
+.videoCard.active{
+    background-color: rgba(255, 255, 255, 0.352);
+}
+#PlayListCloseBTN{
+    font-size: 1rem;
+    width: 70%;
+    align-self: center;
+    cursor: pointer;
+    padding: 5px 8px;
+    border-radius: 10px;
+    border: 1px solid rgb(99, 2, 2);
+    color: rgb(243, 62, 62);
+    background-color: rgba(99, 2, 2, 0.247);
+    transition: 0.2s ease;
+}
+#PlayListCloseBTN:hover{
+    background-color: rgba(99, 2, 2, 0.588);
+    transition: 0.2s ease;
+}
+.curruntPLayedVideo{
+    position: fixed;
+    padding: 40px;
+    left: 2%;
+    top: 8%;
+    width: 1120px;
+    height: 630px;
+    z-index: 1001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.curruntPLayedVideo iframe{
+    width: 90%;
+    height: 90%;
+}
+.viewCourseContainer{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 1999;
+    background-color: rgba(0, 0, 0, 0.4); 
+    backdrop-filter: blur(10px);
+}
+
 
 
 /* Focus part  */
