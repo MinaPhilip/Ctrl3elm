@@ -163,6 +163,22 @@ swResetBtn.addEventListener("click", () => {
 
 
 
+// Users data base object
+let users = {
+    "0001" : [
+        {username : "demo User" , pass : "12345678" , courses : ["Data mining"]}
+    ],
+    "0002" : [
+        {username : "demo User2" , pass : "12345678" , courses : ["Web Development"]}
+    ]
+}
+let currentLoggenInUser = users["0001"];
+// Courses cards data base
+let coursesCardData = [
+    {name : "Web Development" , desc : "Learn how to make webpages and websites from scratch." , img : "Images/web_dev_course.jpe" , codes : ["CTweb00001" , "CTweb00002" , "CTweb00003"]},
+    {name : "Data Base" , desc : "Learn how to manage data bases with fundemtal concepts of data." , img : "Images/data_base_course.jpe" , codes : ["CTdb00001" , "CTdb00002" , "CTdb00003"]},
+    {name : "Data mining" , desc : "Learn how to manage data bases with fundemtal concepts of data." , img : "Images/data_mining_course.jpe" , codes : ["CTdm00001" , "CTdm00002" , "CTdm00003"]}
+]
 
 //Courses data base object
 let coursesDataBase = {
@@ -184,6 +200,59 @@ let coursesDataBase = {
         {title: "Data ware house building" , desc: "Lecture 10" , url: "https://www.youtube.com/embed/ihEPxRD85_I?si=3O6geG-RaYAqkm2M"}
     ]
 }
+
+// To display courses on HTML
+// explore course part
+let exploreCoursesContanier = document.getElementById("exploreCoursesContanier");
+coursesCardData.forEach(course => {
+    let courseCardImported = ` <div class="course-card glass-card">
+        <img src="${course.img}" alt="Course_Image">
+        <h3>${course.name}</h3>
+        <p>${course.desc}</p>
+        <button class="addCourseBTN">Add Course</button>
+    </div> `
+    exploreCoursesContanier.insertAdjacentHTML('beforeend' , courseCardImported);
+});
+
+//My courses part
+let curruntUserCoursesContainer = document.getElementById("myCoursesContainer");
+let myCourses = currentLoggenInUser[0].courses;
+coursesCardData.forEach(course => {
+    myCourses.forEach(element => {
+        if(course.name === element){
+            let courseCardImported = ` <div class="course-card glass-card">
+                <img src="${course.img}" alt="Course_Image">
+                <h3>${course.name}</h3>
+                <p>${course.desc}</p>
+                <button class="viewCourseBTN">View Course</button>
+            </div> `
+            curruntUserCoursesContainer.insertAdjacentHTML('beforeend' , courseCardImported);
+        }
+    });
+});
+function myCoursesLoading (){
+    curruntUserCoursesContainer.innerHTML = ""
+    coursesCardData.forEach(course => {
+    myCourses.forEach(element => {
+        if(course.name === element){
+            let courseCardImported = ` <div class="course-card glass-card">
+                <img src="${course.img}" alt="Course_Image">
+                <h3>${course.name}</h3>
+                <p>${course.desc}</p>
+                <button class="viewCourseBTN">View Course</button>
+            </div> `
+            curruntUserCoursesContainer.insertAdjacentHTML('beforeend' , courseCardImported);
+        }
+    });
+});
+courseCards = document.querySelectorAll(".course-card");
+courseCards.forEach(card => {
+    card.addEventListener("click", viewCourse);
+});
+}
+
+
+
 
 // For courses btns
 let courseCards = document.querySelectorAll(".course-card");
@@ -259,4 +328,71 @@ minBTN.addEventListener("click" , ()=>{
 maxBTN.addEventListener("click" , ()=>{
     playList.classList.remove("disappear");
     maxBTN.classList.add("disappear");
+})
+
+
+// For adding code popup
+let addPopup = document.getElementById("addCoursePOPUP");
+let codeInput = document.getElementById("courseCode");
+let codeConfirmBTN = document.getElementById("codeConfirmBTN");
+let popupContainer = document.getElementById("CoursePOPUPcontainer");
+let closePOPUPbtn = document.getElementById("codePOPUPcloseBTN");
+
+let courseTitle = "";
+function addCourse(event){
+    if(event.target.classList.contains("addCourseBTN")){
+        let currentCard = event.target.closest(".course-card");
+        courseTitle = currentCard.querySelector("h3").textContent.trim();
+        addPopup.classList.remove("disappear")
+        popupContainer.classList.remove("disappear")
+    }
+}
+closePOPUPbtn.addEventListener("click" , ()=> {
+    addPopup.classList.add("disappear");
+    popupContainer.classList.add("disappear");
+    codeInput.value = "";
+})
+
+courseCards.forEach(card => {
+    card.addEventListener("click", addCourse);
+});
+codeConfirmBTN.addEventListener("click" , ()=>{
+    let enteredCode = codeInput.value;
+    let codeCheckFor = false;
+    coursesCardData.forEach(course => {
+        if(course.name === courseTitle){
+            course.codes.forEach(code => {
+                console.log(code);
+                console.log(enteredCode);
+                let courseAlreadyCheck = false;
+                if(code === enteredCode){
+                    codeCheckFor = true;
+                    currentLoggenInUser[0].courses.forEach(element => {
+                        if(courseTitle === element){
+                            courseAlreadyCheck = true;
+                        }
+                    });
+                    if(courseAlreadyCheck === false){
+                        currentLoggenInUser[0].courses.push(courseTitle);
+                        addPopup.classList.add("disappear");
+                        popupContainer.classList.add("disappear");
+                        window.alert("Course added succussfully!")
+                        myCoursesLoading();
+                        codeInput.value = "";
+                    }else{
+                        window.alert("Course already added");
+                        addPopup.classList.add("disappear");
+                        popupContainer.classList.add("disappear");
+                        codeInput.value = "";
+                    }
+                }
+            });
+            if(codeCheckFor === false){
+                window.alert("Invalid Code");
+                addPopup.classList.add("disappear");
+                popupContainer.classList.add("disappear");
+                codeInput.value = "";
+            }
+        }
+    });
 })

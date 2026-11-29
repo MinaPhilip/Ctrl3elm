@@ -78,8 +78,8 @@
     <section class="courses disappear" id="courses">
         <div class="registered-courses glass-card" id="regCourses">
             <h2 class="course-box-heading">Your courses </h2>
-            <div class="coursesCardsContainer">
-                <div class="course-card glass-card">
+            <div class="coursesCardsContainer" id="myCoursesContainer">
+                <!-- <div class="course-card glass-card">
                     <img src="Images/web_dev_course.jpe" alt="Course_Image">
                     <h3>Web Development</h3>
                     <p>Learn how to make webpages and websites from scratch.</p>
@@ -96,20 +96,32 @@
                     <h3>Data mining</h3>
                     <p>Learn how to manage data bases with fundemtal concepts of data.</p>
                     <button class="viewCourseBTN">View Course</button>
-                </div>
+                </div> -->
             </div>
         </div>
         <div class="exploreCourses glass-card" id="exploreCourses">
             <h2 class="course-box-heading">Explore Courses </h2>
-            <div class="coursesCardsContainer">
-                <div class="course-card glass-card">
+            <div class="coursesCardsContainer" id="exploreCoursesContanier">
+                <!-- <div class="course-card glass-card">
                     <img src="Images/background_placeholder.jpe" alt="Course_Image">
                     <h3>Course Name</h3>
                     <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. A, accusamus!</p>
-                    <button>Add Course</button>
+                    <button class="addCourseBTN">Add Course</button>
+                </div> -->
+            </div>
+        </div>
+
+        <div class="CoursePOPUPcontainer disappear" id="CoursePOPUPcontainer">
+            <div class="addCoursePOPUP glass-card disappear" id="addCoursePOPUP">
+                <h4>Enter the code to access the course</h4>
+                <button id="codePOPUPcloseBTN">X</button>
+                <div class="codeInputContainer">
+                    <input type="text" id="courseCode">
+                    <button id="codeConfirmBTN">Add</button>
                 </div>
             </div>
         </div>
+
         <div class="viewCourseContainer disappear" id="viewCourseContainer">
             <div class="coursePlayList disappear" id="coursePlayList">
                 <button id="PlayListCloseBTN">Close</button>

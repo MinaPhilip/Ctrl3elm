@@ -7,16 +7,8 @@ body{
     transition: 0.5s ease;
 }
 
-/* for animated background  */
-#vanta-bg{
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: -1;        
-    pointer-events: none; 
-}
+
+
 body.lightMode .dNav-active {
     color: #0B132B !important;
     border: 1px solid #0B132B !important;
@@ -163,6 +155,7 @@ nav{
     width: 70%;
     min-height: 70vh;
     overflow: hidden;
+    padding: 20px;
 }
 .schedule table tr,th,td{
     border: 1px solid #000;
@@ -382,6 +375,80 @@ nav{
     background-color: rgba(0, 0, 0, 0.4); 
     backdrop-filter: blur(10px);
 }
+
+
+.CoursePOPUPcontainer{
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    z-index: 1009;
+}
+.addCoursePOPUP{
+    display: flex;
+    position: fixed;
+    top: 10%;
+    right: 50%;
+    transform: translateX(50%);
+    flex-direction: column;
+    padding: 20px;
+    align-items: center;
+    transition: 0.2s ease-in-out;
+}
+.addCoursePOPUP h4{
+    color: #FF7A00;
+    font-weight: 200;
+    font-size: 1.5rem;
+}
+.addCoursePOPUP input{
+    border-radius: 10px;
+    border: 1px solid #FF7A00;
+    background-color: #faa04b3e;
+    color: #F8FAFC;
+    font-size: 1.1rem;
+    padding: 10px 20px;
+    transition: 0.2s;
+}
+.addCoursePOPUP input:focus-visible{
+    outline: none;
+    border: 1px solid #ff5100;
+    transition: 0.2s;
+}
+.addCoursePOPUP:hover{
+    border: 1px solid #FF7A00;
+    transition: 0.2s ease-in-out;
+}
+.codeInputContainer{
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+.addCoursePOPUP button{
+    padding: 5px 10px;
+    border-radius: 10px;
+    font-size: 1.4rem;
+    border: 1px solid #FF7A00;
+    background-color: #FF7A00;
+    color: #F8FAFC;
+    cursor: pointer;
+    transition: 0.3s ease;
+}   
+.addCoursePOPUP button:hover{
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px #4e4e4e8a;
+    transition: 0.3s ease;
+}
+.addCoursePOPUP button:active{
+    transform: translateY(0);
+    box-shadow: 0 0 0 #4e4e4e8a;
+}
+#codePOPUPcloseBTN{
+    background-color: rgb(143, 1, 1);
+    border: 1px solid rgb(209, 5, 5);
+    position: absolute;
+    top: 5%;
+    right: 5%;
+}
+
 
 
 
