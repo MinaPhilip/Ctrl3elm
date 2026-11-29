@@ -166,13 +166,18 @@ swResetBtn.addEventListener("click", () => {
 // Users data base object
 let users = {
     "0001" : [
-        {username : "demo User" , pass : "12345678" , courses : ["Data mining"]}
+        {username : "demo User" , pass : "12345678" , courses : ["Data mining"] , tasks : [[],["Task 22" , "Task 3"],["Task 12"],[],[],["Task 14"],[]]}
     ],
     "0002" : [
-        {username : "demo User2" , pass : "12345678" , courses : ["Web Development"]}
+        {username : "demo User2" , pass : "12345678" , courses : ["Web Development"] , tasks : [[],[],[],[],[],[],[]]}
     ]
 }
 let currentLoggenInUser = users["0001"];
+let usernameTEXT = document.getElementById("username");
+usernameTEXT.textContent = currentLoggenInUser[0].username;
+
+
+
 // Courses cards data base
 let coursesCardData = [
     {name : "Web Development" , desc : "Learn how to make webpages and websites from scratch." , img : "Images/web_dev_course.jpe" , codes : ["CTweb00001" , "CTweb00002" , "CTweb00003"]},
@@ -395,4 +400,428 @@ codeConfirmBTN.addEventListener("click" , ()=>{
             }
         }
     });
+})
+
+// to get the day
+const today = new Date();
+const dayOfWeek = today.getDay(); // 0 (Sunday) to 6 (Saturday)
+
+
+// For adding tasks and editing table
+let addTaskPOPUP = document.getElementById("taskAdditionPOPUP");
+let taskInput = document.getElementById("taskINPUT");
+let selectedDayTask = document.getElementById("tasksADDITIONDay");
+let taskCancelBTN = document.getElementById("taskCancelBTN");
+let taskAddBTN = document.getElementById("taskAdditionBTN");
+let editTableBTN = document.getElementById("tableEditBTN");
+
+taskCancelBTN.addEventListener("click" , ()=>{
+    addTaskPOPUP.classList.add("disappear");
+    taskInput.value = "";
+    selectedDayTask.value = 0;
+})
+
+editTableBTN.addEventListener("click" , ()=>{
+    addTaskPOPUP.classList.remove("disappear");
+})
+
+
+taskAddBTN.addEventListener("click" , ()=> {
+    if(taskInput.value.trim() !== ""){ 
+        let day = selectedDayTask.value;
+        let task = taskInput.value;
+        console.log(day);
+        let taskPlaceInTable = "";
+        let tasksWritten = "";
+        let userSavedTasks = currentLoggenInUser[0].tasks;
+        switch (day) {
+            case "1":
+                taskPlaceInTable = document.getElementById("task1");
+                tasksWritten = `
+                <p> ${task} </p>
+                `
+                if(dayOfWeek === (+day + 5)){
+                    let toDoContainer = document.getElementById("todoTasksInner");
+                    let todoTask = `
+                        <div class="task">
+                            <input type="checkbox">
+                            <label>${task}</label>
+                        </div>
+                    `
+                    toDoContainer.insertAdjacentHTML('beforeend' , todoTask);
+                }
+                taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
+                userSavedTasks[0].push(task);
+                taskInput.value = "";
+                selectedDayTask.value = 0;
+                addTaskPOPUP.classList.add("disappear");
+                break;
+            case "2":
+                taskPlaceInTable = document.getElementById("task2");
+                tasksWritten = `
+                <p> ${task} </p>
+                `
+                if(dayOfWeek === (+day - 2)){
+                    let toDoContainer = document.getElementById("todoTasksInner");
+                    let todoTask = `
+                        <div class="task">
+                            <input type="checkbox">
+                            <label>${task}</label>
+                        </div>
+                    `
+                    toDoContainer.insertAdjacentHTML('beforeend' , todoTask);
+                }
+
+                userSavedTasks[1].push(task);
+                taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
+                taskInput.value = "";
+                selectedDayTask.value = 0;
+                addTaskPOPUP.classList.add("disappear");
+                break;
+            case "3":
+                taskPlaceInTable = document.getElementById("task3");
+                tasksWritten = `
+                <p> ${task} </p>
+                `
+                if(dayOfWeek === (+day - 2)){
+                    let toDoContainer = document.getElementById("todoTasksInner");
+                    let todoTask = `
+                        <div class="task">
+                            <input type="checkbox">
+                            <label>${task}</label>
+                        </div>
+                    `
+                    toDoContainer.insertAdjacentHTML('beforeend' , todoTask);
+                }
+                userSavedTasks[2].push(task);
+                taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
+                taskInput.value = "";
+                selectedDayTask.value = 0;
+                addTaskPOPUP.classList.add("disappear");
+                break;
+            case "4":
+                taskPlaceInTable = document.getElementById("task4");
+                tasksWritten = `
+                <p> ${task} </p>
+                `
+                if(dayOfWeek === (+day - 2)){
+                    let toDoContainer = document.getElementById("todoTasksInner");
+                    let todoTask = `
+                        <div class="task">
+                            <input type="checkbox">
+                            <label>${task}</label>
+                        </div>
+                    `
+                    toDoContainer.insertAdjacentHTML('beforeend' , todoTask);
+                }
+                userSavedTasks[3].push(task);
+                taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
+                taskInput.value = "";
+                selectedDayTask.value = 0;
+                addTaskPOPUP.classList.add("disappear");
+                break;
+            case "5":
+                taskPlaceInTable = document.getElementById("task5");
+                tasksWritten = `
+                <p> ${task} </p>
+                `
+                if(dayOfWeek === (+day - 2)){
+                    let toDoContainer = document.getElementById("todoTasksInner");
+                    let todoTask = `
+                        <div class="task">
+                            <input type="checkbox">
+                            <label>${task}</label>
+                        </div>
+                    `
+                    toDoContainer.insertAdjacentHTML('beforeend' , todoTask);
+                }
+                userSavedTasks[4].push(task);
+                taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
+                taskInput.value = "";
+                selectedDayTask.value = 0;
+                addTaskPOPUP.classList.add("disappear");
+                break;
+            case "6":
+                taskPlaceInTable = document.getElementById("task6");
+                tasksWritten = `
+                <p> ${task} </p>
+                `
+                if(dayOfWeek === (+day - 2)){
+                    let toDoContainer = document.getElementById("todoTasksInner");
+                    let todoTask = `
+                        <div class="task">
+                            <input type="checkbox">
+                            <label>${task}</label>
+                        </div>
+                    `
+                    toDoContainer.insertAdjacentHTML('beforeend' , todoTask);
+                }
+                userSavedTasks[5].push(task);
+                taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
+                taskInput.value = "";
+                selectedDayTask.value = 0;
+                addTaskPOPUP.classList.add("disappear");
+                break;
+            case "7":
+                taskPlaceInTable = document.getElementById("task7");
+                tasksWritten = `
+                <p> ${task} </p>
+                `
+                if(dayOfWeek === (+day - 2)){
+                    let toDoContainer = document.getElementById("todoTasksInner");
+                    let todoTask = `
+                        <div class="task">
+                            <input type="checkbox">
+                            <label>${task}</label>
+                        </div>
+                    `
+                    toDoContainer.insertAdjacentHTML('beforeend' , todoTask);
+                }
+                userSavedTasks[6].push(task);
+                taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
+                taskInput.value = "";
+                selectedDayTask.value = 0;
+                addTaskPOPUP.classList.add("disappear");
+                break;
+            default:
+                window.alert("Please select a day")
+                addTaskPOPUP.classList.add("disappear");
+                break;
+        }
+    }else{
+        window.alert("Cannot add empty tasks!")
+        addTaskPOPUP.classList.add("disappear");
+    }
+    
+})
+
+// For loading tasks in the To do list
+// day already declared up 
+
+let tasksWritten = "";
+let userSavedTasks = currentLoggenInUser[0].tasks;
+let toDoContainer = document.getElementById("todoTasksInner");
+let allTodaytasks = currentLoggenInUser[0].tasks[0];
+let taskPlaceInTable = "";
+switch (dayOfWeek) {
+    case 0:
+        allTodaytasks = currentLoggenInUser[0].tasks[1];
+        allTodaytasks.forEach(element => {
+            let todoTask = `
+            <div class="task">
+            <input type="checkbox">
+            <label>${element}</label>
+            </div>
+            `
+            toDoContainer.insertAdjacentHTML('beforeend' , todoTask);
+            taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
+        });
+        break;
+    
+    case 1:
+        allTodaytasks = currentLoggenInUser[0].tasks[2];
+        allTodaytasks.forEach(element => {
+            let todoTask = `
+            <div class="task">
+                <input type="checkbox">
+                <label>${element}</label>
+            </div>
+            `
+            taskPlaceInTable = document.getElementById("task3");
+            tasksWritten = `
+                <p> ${element} </p>
+                `
+            userSavedTasks[2].push(element);
+            toDoContainer.insertAdjacentHTML('beforeend' , todoTask);
+            taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
+        });
+        break;
+    
+    case 2:
+        allTodaytasks = currentLoggenInUser[0].tasks[3];
+        allTodaytasks.forEach(element => {
+            let todoTask = `
+            <div class="task">
+                <input type="checkbox">
+                <label>${element}</label>
+            </div>
+            `
+            taskPlaceInTable = document.getElementById("task4");
+            tasksWritten = `
+                <p> ${element} </p>
+                `
+            userSavedTasks[3].push(element);
+            toDoContainer.insertAdjacentHTML('beforeend' , todoTask);
+            taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
+        });
+        break;
+    
+    case 3:
+        allTodaytasks = currentLoggenInUser[0].tasks[4];
+        allTodaytasks.forEach(element => {
+            let todoTask = `
+            <div class="task">
+                <input type="checkbox">
+                <label>${element}</label>
+            </div>
+            `
+            taskPlaceInTable = document.getElementById("task5");
+            tasksWritten = `
+                <p> ${element} </p>
+                `
+            userSavedTasks[4].push(element);
+            toDoContainer.insertAdjacentHTML('beforeend' , todoTask);
+            taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
+        });
+        break;
+    
+    case 4:
+        allTodaytasks = currentLoggenInUser[0].tasks[5];
+        allTodaytasks.forEach(element => {
+            let todoTask = `
+            <div class="task">
+                <input type="checkbox">
+                <label>${element}</label>
+            </div>
+            `
+            taskPlaceInTable = document.getElementById("task6");
+            tasksWritten = `
+                <p> ${element} </p>
+                `
+            userSavedTasks[5].push(element);
+            toDoContainer.insertAdjacentHTML('beforeend' , todoTask);
+            taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
+        });
+        break;
+    
+    case 5:
+        allTodaytasks = currentLoggenInUser[0].tasks[6];
+        allTodaytasks.forEach(element => {
+            let todoTask = `
+            <div class="task">
+                <input type="checkbox">
+                <label>${element}</label>
+            </div>
+            `
+            taskPlaceInTable = document.getElementById("task7");
+            tasksWritten = `
+                <p> ${element} </p>
+                `
+            userSavedTasks[6].push(element);
+            toDoContainer.insertAdjacentHTML('beforeend' , todoTask);
+            taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
+        });
+        break;
+    
+    case 6:
+        allTodaytasks = currentLoggenInUser[0].tasks[0];
+        allTodaytasks.forEach(element => {
+            let todoTask = `
+            <div class="task">
+                <input type="checkbox">
+                <label>${element}</label>
+            </div>
+            `
+            taskPlaceInTable = document.getElementById("task1");
+            tasksWritten = `
+                <p> ${element} </p>
+                `
+            userSavedTasks[0].push(element);
+            toDoContainer.insertAdjacentHTML('beforeend' , todoTask);
+            taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
+        });
+        break;
+    default:
+        break;
+}
+
+
+// To do display in the table
+allTodaytasks = currentLoggenInUser[0].tasks;
+for (let index = 0; index < allTodaytasks.length; index++) {
+    allTodaytasks = currentLoggenInUser[0].tasks[index];
+    allTodaytasks.forEach(element => {
+        taskPlaceInTable = document.getElementById("task1");
+        tasksWritten = `
+            <p> ${element} </p>
+            `
+            taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
+        });
+    }
+    allTodaytasks = currentLoggenInUser[0].tasks[0];
+    allTodaytasks.forEach(element => {
+        taskPlaceInTable = document.getElementById("task1");
+        tasksWritten = `
+            <p> ${element} </p>
+            `
+            taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
+        });
+    allTodaytasks = currentLoggenInUser[0].tasks[1];
+    allTodaytasks.forEach(element => {
+        taskPlaceInTable = document.getElementById("task2");
+        tasksWritten = `
+            <p> ${element} </p>
+            `
+            taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
+        });
+    allTodaytasks = currentLoggenInUser[0].tasks[2];
+    allTodaytasks.forEach(element => {
+        taskPlaceInTable = document.getElementById("task3");
+        tasksWritten = `
+            <p> ${element} </p>
+            `
+            taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
+        });
+    allTodaytasks = currentLoggenInUser[0].tasks[3];
+    allTodaytasks.forEach(element => {
+        taskPlaceInTable = document.getElementById("task4");
+        tasksWritten = `
+            <p> ${element} </p>
+            `
+            taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
+        });
+        allTodaytasks = currentLoggenInUser[0].tasks[4];
+    allTodaytasks.forEach(element => {
+        taskPlaceInTable = document.getElementById("task5");
+        tasksWritten = `
+            <p> ${element} </p>
+            `
+            taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
+        });
+    allTodaytasks = currentLoggenInUser[0].tasks[5];
+    allTodaytasks.forEach(element => {
+        taskPlaceInTable = document.getElementById("task6");
+        tasksWritten = `
+            <p> ${element} </p>
+            `
+            taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
+        });
+    allTodaytasks = currentLoggenInUser[0].tasks[6];
+    allTodaytasks.forEach(element => {
+        taskPlaceInTable = document.getElementById("task7");
+        tasksWritten = `
+            <p> ${element} </p>
+            `
+            taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
+        });
+
+    
+
+
+//For completed tasks
+
+// to do container already declared before
+
+toDoContainer.addEventListener("change" , (event)=>{
+    let today = (dayOfWeek + 1) % 7;
+    let tasksInToDo = document.querySelectorAll(".task");
+    let selectedTask = event.target.closest(".task");
+    if (!selectedTask) return;
+    let taskIndex = Array.from(toDoContainer.children).indexOf(selectedTask);
+    // selectedTask.parentElement.remove();  
+    selectedTask.remove();
+    currentLoggenInUser[0].tasks[today].splice(taskIndex,1);
+    console.log(currentLoggenInUser[0].tasks[today][0]);
+    console.log(currentLoggenInUser[0].tasks[today][1]);
+
 })

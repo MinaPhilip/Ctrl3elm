@@ -23,7 +23,7 @@
             </div>
             <div class="dash-profile-nav glass-card">
                 <img src="Images/profile_pic.png" alt="Profile_pic">
-                <h6>User Name</h6>
+                <h6 id="username">User Name</h6>
                 <i class="fa-solid fa-gear" id="settingsIcon"></i>
                 <div class="settingsContainer">
                     <div class="settings-nav disappear" id="settingsBox">
@@ -41,32 +41,61 @@
     <!-- Schedule part  -->
     <section class="schedule" id="schedule">
         <table class="glass-card">
+            <button id="tableEditBTN" class="glass-card">Edit table <i class="fa-solid fa-pen"></i></button>
+            
+            <div class="taskAdditionPOPUP glass-card disappear" id="taskAdditionPOPUP">
+                <h4>Add new task</h4>
+                <div>
+                    <label for="tasksADDITION">Select the day</label>
+                    <select name="tasksADDITION" id="tasksADDITIONDay">
+                        <option value="0" selected disabled>-- Select day --</option>
+                        <option value="1" >Sat</option>
+                        <option value="2" >Sun</option>
+                        <option value="3" >Mon</option>
+                        <option value="4" >Tue</option>
+                        <option value="5" >Wed</option>
+                        <option value="6" >Thu</option>
+                        <option value="7" >Fri</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="taskINPUT">Enter your task </label>
+                    <input type="text" id="taskINPUT">
+                </div>
+                <div>
+                    <button id="taskAdditionBTN">Add</button>
+                    <button id="taskCancelBTN">Cancel</button>
+                </div>
+            </div>
+
             <tr class="Main-row">
                 <th>Days : </th> 
-                <th>Sat </th> 
-                <th>Sun </th> 
-                <th>Mon </th> 
-                <th>Tue </th> 
-                <th>Wed </th> 
-                <th>Thu </th> 
-                <th>Fri </th> 
+                <th id="sat">Sat </th> 
+                <th id="sun">Sun </th> 
+                <th id="mon">Mon </th> 
+                <th id="tue">Tue </th> 
+                <th id="wed">Wed </th> 
+                <th id="thu">Thu </th> 
+                <th id="fri">Fri </th> 
             </tr>
             <tr>
                 <th>Tasks : </th>
-                <td>Task</td>
-                <td>Task</td>
-                <td>Task</td>
-                <td>Task</td>
-                <td>Task</td>
-                <td>Task</td>
-                <td>Task</td>
+                <td id="task1"></td>
+                <td id="task2"></td>
+                <td id="task3"></td>
+                <td id="task4"></td>
+                <td id="task5"></td>
+                <td id="task6"></td>
+                <td id="task7"></td>
             </tr>
         </table>
-        <div class="to-do-list glass-card">
+        <div class="to-do-list glass-card" id="toDoContainer">
             <h3>Today's 3elm</h3>
-            <div class="task"><input type="checkbox"><label>Task 1</label></div>
-            <div class="task"><input type="checkbox"><label>Task 1</label></div>
-            <div class="task"><input type="checkbox"><label>Task 1</label></div>
+            <div class="tasksContainer" id="todoTasksInner">
+                <!-- <div class="task"><input type="checkbox"><label>Task 1</label></div>
+                <div class="task"><input type="checkbox"><label>Task 1</label></div>
+                <div class="task"><input type="checkbox"><label>Task 1</label></div> -->
+            </div>
         </div>
         <!-- <div class="prograss-part">
             

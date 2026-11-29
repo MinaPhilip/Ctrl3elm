@@ -169,6 +169,98 @@ nav{
 .schedule th{
     color: #E65100;
 }
+#tableEditBTN{
+    position: absolute;
+    z-index: 10;
+    left: 5%;
+    transform: translateY(10px);
+    font-size: 1.5rem;
+    padding: 5px 10px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+#tableEditBTN:hover{
+    transform: translateY(0px);
+    transition: 0.3s ease;
+    box-shadow: 0 10px 20px #5f5f5f74;
+}
+.taskAdditionPOPUP{
+    position: fixed;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+.taskAdditionPOPUP h4{
+    font-size: 1.5rem;
+    color: #FF7A00;
+}
+.taskAdditionPOPUP label{
+    font-size: 1.2rem;
+    color: #FF7A00;
+    font-weight: 200;
+}
+.taskAdditionPOPUP select, option{
+    font-size: 1rem;
+    border-radius: 10px;
+    padding: 5px 10px;
+}
+.taskAdditionPOPUP select:active , option:active{
+    border: none;
+    outline: none;
+}
+.taskAdditionPOPUP input{
+    border-radius: 10px;
+    border: 1px solid #FF7A00;
+    background-color: #faa04b3e;
+    color: #F8FAFC;
+    font-size: 1.1rem;
+    padding: 10px 20px;
+    transition: 0.2s;
+}
+.taskAdditionPOPUP input:focus-visible{
+    outline: none;
+    border: 1px solid #ff5100;
+    transition: 0.2s;
+}
+#taskAdditionBTN{
+    padding: 5px 10px;
+    border-radius: 10px;
+    font-size: 1.4rem;
+    border: 1px solid #FF7A00;
+    background-color: #FF7A00;
+    color: #F8FAFC;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+#taskAdditionBTN:hover{
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px #4e4e4e8a;
+    transition: 0.3s ease;
+}
+#taskAdditionBTN:active{
+    transform: translateY(0);
+    box-shadow: 0 0 0 #4e4e4e8a;
+}
+#taskCancelBTN{
+    padding: 5px 10px;
+    border-radius: 10px;
+    font-size: 1.4rem;
+    border: 1px solid #FF7A00;
+    background-color: #ff7b004c;
+    color: #F8FAFC;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+#taskCancelBTN:hover{
+    background-color: #ff7b0091;
+    transition: 0.3s ease;
+}
+
+
 
 /* to do list  */
 .to-do-list{
