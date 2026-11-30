@@ -8,16 +8,17 @@
 <link rel="icon"  type="image/png" href="assets/images/ctrl3elmicon.png">
     
 </head>
-<body>
+<body id="home">
     <header>
   <nav>
-    <div class="logo"> <img src="assets/images/ctrl3elm_logo.png" alt="ctrl3elm logo">
+    <div class="logo"  > <img src="assets/images/ctrl3elm_logo.png" alt="ctrl3elm logo">
        </div>
 <ul class="menu">
-        <li><a href="#">Home</a></li>
-        <li><a href="#">All Courses</a></li>
-        <li><a href="#">Dashboard</a></li>
-        <li><a href="#">Get Started</a></li>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#courses" >All Courses</a></li>
+        <li><a href="studentDashboard.html">Dashboard</a></li>
+        <li><a href="auth/login.html">Get Started</a></li>
+        <li><a href="#about">About us</a></li>
 
     </ul>
     </nav>
@@ -28,9 +29,11 @@
                 <img src="assets\images\ctrl3elm.png" alt="ctrl3elm" class="ctrl3elm">
             </h1>
             <p>Your gateway to learning and growth.</p>
-            <a href="#" class="start-btn">Get Started</a>
+            <a href="auth/login.html" class="start-btn">Get Started</a>
+            <h1 id="courses"></h1>
         </section>
-      <section class="courses" id="courses">
+       
+      <section class="courses" >
             <article class="card">
             <h2>Machine Learning</h2>
             <p>Discover how machines learn from data and build intelligent systems.</p>
@@ -62,12 +65,28 @@
             </article>
         </section>
     </main>
-    <footer>
-       
-            <div class="footer-section about">
-                <h2>About ctrl3elm</h2>
-                <p>ctrl3elm is a platform dedicated to providing quality educational resources and courses for students of all levels.</p>
+    <h2 id="about"></h2>
+    <footer >
+       <div class="section-about">
+        <div class="about-content">
+            <div class="about-text">
+                <h1 >About ctrl3elm</h1>
+                <p>
+
+At ctrl3elm, we believe that learning should be accessible to everyone. Our platform provides educational resources and courses in various fields, including Machine Learning, Web Development, Graphic Design, Video Editing, and Languages.
+
+Our goal is to help learners develop new skills, explore their interests, and turn their knowledge into real opportunities.
+
+ </p>
             </div>
+             <div class="robot">
+    <img src="assets/images/robot.png" alt="Robot">
+ </div>
+ </div>
+       </div>
+
+
+            <div class="footer-section bottom">
             <div class="footer-section links">
                 <h2>Quick Links</h2>
                 <ul>
@@ -84,6 +103,7 @@
                 <a href="tel:+1234567890">Phone: +1 234 567 890</a>
             <br>
                 <a href="mailto:ctrl3elm_fcds@example.com">Email: ctrl3elm_fcds@example.com</a>
+            </div>
             </div>
         
         <div class="footer-bottom">

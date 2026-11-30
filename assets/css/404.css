@@ -5,11 +5,14 @@
 
 :root {
     --primary-orange: hsl(31, 100%, 48%);
-    --dark-orange: #E65100;
+    --dark-orange: #ea5606;
     --deep-navy: #0B132B;
     --slate-blue: #1E2A44;
     --cool-gray: #94A3B8;
     --light-gray: #F8FAFC;
+}
+html{
+    scroll-behavior: smooth;
 }
 * {
     box-sizing: border-box;
