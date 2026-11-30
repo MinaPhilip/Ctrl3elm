@@ -150,6 +150,7 @@ nav{
     flex-direction: row;
     justify-content: space-around;
     margin-top: 50px;
+    flex-wrap: wrap;
 }
 .schedule table{
     width: 70%;
@@ -173,7 +174,7 @@ nav{
     position: absolute;
     z-index: 10;
     left: 5%;
-    transform: translateY(10px);
+    top: 15%;
     font-size: 1.5rem;
     padding: 5px 10px;
     cursor: pointer;
@@ -662,6 +663,9 @@ nav{
     }
     .timer , .stopwatch{
         width: 80%;
+    }
+    #tableEditBTN{
+        top: 33%;
     }
 }   
 

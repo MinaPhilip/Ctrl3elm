@@ -166,7 +166,7 @@ swResetBtn.addEventListener("click", () => {
 // Users data base object
 let users = {
     "0001" : [
-        {username : "demo User" , pass : "12345678" , courses : ["Data mining"] , tasks : [[],["Task 22" , "Task 3"],["Task 12"],[],[],["Task 14"],[]]}
+        {username : "demo User" , pass : "12345678" , courses : ["Data mining"] , tasks : [["Sat task"],["Sun task 1" , "Sun task 2"],["Task 12"],["Tue task"],["Wed task"],["Task 14"],["fri"]]}
     ],
     "0002" : [
         {username : "demo User2" , pass : "12345678" , courses : ["Web Development"] , tasks : [[],[],[],[],[],[],[]]}
@@ -414,6 +414,7 @@ let selectedDayTask = document.getElementById("tasksADDITIONDay");
 let taskCancelBTN = document.getElementById("taskCancelBTN");
 let taskAddBTN = document.getElementById("taskAdditionBTN");
 let editTableBTN = document.getElementById("tableEditBTN");
+let userSavedTasks = currentLoggenInUser[0].tasks;
 
 taskCancelBTN.addEventListener("click" , ()=>{
     addTaskPOPUP.classList.add("disappear");
@@ -599,7 +600,6 @@ taskAddBTN.addEventListener("click" , ()=> {
 // day already declared up 
 
 let tasksWritten = "";
-let userSavedTasks = currentLoggenInUser[0].tasks;
 let toDoContainer = document.getElementById("todoTasksInner");
 let allTodaytasks = currentLoggenInUser[0].tasks[0];
 let taskPlaceInTable = "";
@@ -614,7 +614,6 @@ switch (dayOfWeek) {
             </div>
             `
             toDoContainer.insertAdjacentHTML('beforeend' , todoTask);
-            taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
         });
         break;
     
@@ -631,9 +630,7 @@ switch (dayOfWeek) {
             tasksWritten = `
                 <p> ${element} </p>
                 `
-            userSavedTasks[2].push(element);
             toDoContainer.insertAdjacentHTML('beforeend' , todoTask);
-            taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
         });
         break;
     
@@ -646,13 +643,7 @@ switch (dayOfWeek) {
                 <label>${element}</label>
             </div>
             `
-            taskPlaceInTable = document.getElementById("task4");
-            tasksWritten = `
-                <p> ${element} </p>
-                `
-            userSavedTasks[3].push(element);
             toDoContainer.insertAdjacentHTML('beforeend' , todoTask);
-            taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
         });
         break;
     
@@ -665,13 +656,7 @@ switch (dayOfWeek) {
                 <label>${element}</label>
             </div>
             `
-            taskPlaceInTable = document.getElementById("task5");
-            tasksWritten = `
-                <p> ${element} </p>
-                `
-            userSavedTasks[4].push(element);
             toDoContainer.insertAdjacentHTML('beforeend' , todoTask);
-            taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
         });
         break;
     
@@ -684,13 +669,7 @@ switch (dayOfWeek) {
                 <label>${element}</label>
             </div>
             `
-            taskPlaceInTable = document.getElementById("task6");
-            tasksWritten = `
-                <p> ${element} </p>
-                `
-            userSavedTasks[5].push(element);
             toDoContainer.insertAdjacentHTML('beforeend' , todoTask);
-            taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
         });
         break;
     
@@ -703,13 +682,7 @@ switch (dayOfWeek) {
                 <label>${element}</label>
             </div>
             `
-            taskPlaceInTable = document.getElementById("task7");
-            tasksWritten = `
-                <p> ${element} </p>
-                `
-            userSavedTasks[6].push(element);
             toDoContainer.insertAdjacentHTML('beforeend' , todoTask);
-            taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
         });
         break;
     
@@ -722,13 +695,7 @@ switch (dayOfWeek) {
                 <label>${element}</label>
             </div>
             `
-            taskPlaceInTable = document.getElementById("task1");
-            tasksWritten = `
-                <p> ${element} </p>
-                `
-            userSavedTasks[0].push(element);
             toDoContainer.insertAdjacentHTML('beforeend' , todoTask);
-            taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
         });
         break;
     default:
@@ -737,74 +704,97 @@ switch (dayOfWeek) {
 
 
 // To do display in the table
-allTodaytasks = currentLoggenInUser[0].tasks;
-for (let index = 0; index < allTodaytasks.length; index++) {
-    allTodaytasks = currentLoggenInUser[0].tasks[index];
-    allTodaytasks.forEach(element => {
-        taskPlaceInTable = document.getElementById("task1");
-        tasksWritten = `
-            <p> ${element} </p>
-            `
-            taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
-        });
-    }
-    allTodaytasks = currentLoggenInUser[0].tasks[0];
-    allTodaytasks.forEach(element => {
-        taskPlaceInTable = document.getElementById("task1");
-        tasksWritten = `
-            <p> ${element} </p>
-            `
-            taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
-        });
-    allTodaytasks = currentLoggenInUser[0].tasks[1];
-    allTodaytasks.forEach(element => {
-        taskPlaceInTable = document.getElementById("task2");
-        tasksWritten = `
-            <p> ${element} </p>
-            `
-            taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
-        });
-    allTodaytasks = currentLoggenInUser[0].tasks[2];
-    allTodaytasks.forEach(element => {
-        taskPlaceInTable = document.getElementById("task3");
-        tasksWritten = `
-            <p> ${element} </p>
-            `
-            taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
-        });
-    allTodaytasks = currentLoggenInUser[0].tasks[3];
-    allTodaytasks.forEach(element => {
-        taskPlaceInTable = document.getElementById("task4");
-        tasksWritten = `
-            <p> ${element} </p>
-            `
-            taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
-        });
-        allTodaytasks = currentLoggenInUser[0].tasks[4];
-    allTodaytasks.forEach(element => {
-        taskPlaceInTable = document.getElementById("task5");
-        tasksWritten = `
-            <p> ${element} </p>
-            `
-            taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
-        });
-    allTodaytasks = currentLoggenInUser[0].tasks[5];
-    allTodaytasks.forEach(element => {
-        taskPlaceInTable = document.getElementById("task6");
-        tasksWritten = `
-            <p> ${element} </p>
-            `
-            taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
-        });
-    allTodaytasks = currentLoggenInUser[0].tasks[6];
-    allTodaytasks.forEach(element => {
-        taskPlaceInTable = document.getElementById("task7");
-        tasksWritten = `
-            <p> ${element} </p>
-            `
-            taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
-        });
 
+function displayTable(){
+
+    allTodaytasks = currentLoggenInUser[0].tasks;
+    
+        // SAT
+        allTodaytasks = currentLoggenInUser[0].tasks[0];
+        taskPlaceInTable = document.getElementById("task1");
+        taskPlaceInTable.textContent = "";
+        allTodaytasks.forEach(element => {
+            taskPlaceInTable = document.getElementById("task1");
+            tasksWritten = `
+                <p> ${element} </p>
+                `
+                taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
+            });
+
+        // SUN
+        taskPlaceInTable = document.getElementById("task2");
+        taskPlaceInTable.textContent = "";
+        allTodaytasks = currentLoggenInUser[0].tasks[1];
+        allTodaytasks.forEach(element => {
+            taskPlaceInTable = document.getElementById("task2");
+            tasksWritten = `
+                <p> ${element} </p>
+                `
+                taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
+            });
+        // MON
+        allTodaytasks = currentLoggenInUser[0].tasks[2];
+        taskPlaceInTable = document.getElementById("task3");
+        taskPlaceInTable.textContent = "";
+        allTodaytasks.forEach(element => {
+            taskPlaceInTable = document.getElementById("task3");
+    
+            tasksWritten = `
+                <p> ${element} </p>
+                `
+                taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
+            });
+        // TUE
+        taskPlaceInTable = document.getElementById("task4");
+        taskPlaceInTable.textContent = "";
+        allTodaytasks = currentLoggenInUser[0].tasks[3];
+        allTodaytasks.forEach(element => {
+            taskPlaceInTable = document.getElementById("task4");
+            
+            tasksWritten = `
+                <p> ${element} </p>
+                `
+                taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
+            });
+        // WED
+            taskPlaceInTable = document.getElementById("task5");
+            taskPlaceInTable.textContent = "";
+            allTodaytasks = currentLoggenInUser[0].tasks[4];
+            allTodaytasks.forEach(element => {
+            taskPlaceInTable = document.getElementById("task5");
+            taskPlaceInTable.textContent = "";
+            tasksWritten = `
+                <p> ${element} </p>
+                `
+                taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
+            });
+        // THU
+        taskPlaceInTable = document.getElementById("task6");
+        taskPlaceInTable.textContent = "";
+        allTodaytasks = currentLoggenInUser[0].tasks[5];
+        allTodaytasks.forEach(element => {
+            taskPlaceInTable = document.getElementById("task6");
+            
+            tasksWritten = `
+                <p> ${element} </p>
+                `
+                taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
+            });
+        // FRI
+        taskPlaceInTable = document.getElementById("task7");
+        taskPlaceInTable.textContent = "";
+        allTodaytasks = currentLoggenInUser[0].tasks[6];
+        allTodaytasks.forEach(element => {
+            taskPlaceInTable = document.getElementById("task7");
+            
+            tasksWritten = `
+                <p> ${element} </p>
+                `
+                taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
+            });
+
+}
+displayTable();
     
 
 
@@ -818,10 +808,9 @@ toDoContainer.addEventListener("change" , (event)=>{
     let selectedTask = event.target.closest(".task");
     if (!selectedTask) return;
     let taskIndex = Array.from(toDoContainer.children).indexOf(selectedTask);
-    // selectedTask.parentElement.remove();  
     selectedTask.remove();
     currentLoggenInUser[0].tasks[today].splice(taskIndex,1);
     console.log(currentLoggenInUser[0].tasks[today][0]);
-    console.log(currentLoggenInUser[0].tasks[today][1]);
-
+    console.log(taskIndex);
+    displayTable();
 })
