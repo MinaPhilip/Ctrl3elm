@@ -177,13 +177,36 @@ let usernameTEXT = document.getElementById("username");
 usernameTEXT.textContent = currentLoggenInUser[0].username;
 
 
+// For loading animation
+let loadingBox = document.querySelectorAll(".sk-chase");
+
+// Geting data from API
+let coursesCardData = [];
+async function getCourseCardsData(){
+    try{
+        const response = await fetch ("https://6b0d15b5895470b8a15f9332.mockapi.io/CoursesData/coursesCardData");
+        coursesCardData = await response.json();
+
+        myCoursesLoading ();
+        exploreCoursesDisplay();
+    }catch(error){
+        console.log(error);
+    }
+    loadingBox.forEach(element => {
+        element.classList.add("disappear");
+    })
+}
+getCourseCardsData();
+
+
+
 
 // Courses cards data base
-let coursesCardData = [
-    {name : "Web Development" , desc : "Learn how to make webpages and websites from scratch." , img : "Images/web_dev_course.jpe" , codes : ["CTweb00001" , "CTweb00002" , "CTweb00003"]},
-    {name : "Data Base" , desc : "Learn how to manage data bases with fundemtal concepts of data." , img : "Images/data_base_course.jpe" , codes : ["CTdb00001" , "CTdb00002" , "CTdb00003"]},
-    {name : "Data mining" , desc : "Learn how to manage data bases with fundemtal concepts of data." , img : "Images/data_mining_course.jpe" , codes : ["CTdm00001" , "CTdm00002" , "CTdm00003"]}
-]
+// let coursesCardData = [
+//     {courseID: "1" , name : "Web Development" , desc : "Learn how to make webpages and websites from scratch." , img : "Images/web_dev_course.jpe" , codes : ["CTweb00001" , "CTweb00002" , "CTweb00003"] , usedCodes : []},
+//     {courseID: "2", name : "Data Base" , desc : "Learn how to manage data bases with fundemtal concepts of data." , img : "Images/data_base_course.jpe" , codes : ["CTdb00001" , "CTdb00002" , "CTdb00003"] , usedCodes : []},
+//     {courseID: "3" , name : "Data mining" , desc : "Learn how to manage data bases with fundemtal concepts of data." , img : "Images/data_mining_course.jpe" , codes : ["CTdm00001" , "CTdm00002" , "CTdm00003"] , usedCodes : []}
+// ]
 
 //Courses data base object
 let coursesDataBase = {
@@ -206,6 +229,8 @@ let coursesDataBase = {
     ]
 }
 
+
+
 // To display courses on HTML
 // explore course part
 let exploreCoursesContanier = document.getElementById("exploreCoursesContanier");
@@ -218,6 +243,22 @@ coursesCardData.forEach(course => {
     </div> `
     exploreCoursesContanier.insertAdjacentHTML('beforeend' , courseCardImported);
 });
+function exploreCoursesDisplay(){
+    exploreCoursesContanier.innerHTML = "";
+    coursesCardData.forEach(course => {
+    let courseCardImported = ` <div class="course-card glass-card">
+        <img src="${course.img}" alt="Course_Image">
+        <h3>${course.name}</h3>
+        <p>${course.desc}</p>
+        <button class="addCourseBTN">Add Course</button>
+    </div> `
+    exploreCoursesContanier.insertAdjacentHTML('beforeend' , courseCardImported);
+});
+courseCards = document.querySelectorAll(".course-card");
+courseCards.forEach(card => {
+    card.addEventListener("click", addCourse);
+});
+}
 
 //My courses part
 let curruntUserCoursesContainer = document.getElementById("myCoursesContainer");
