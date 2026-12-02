@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0B132B">
+  <title>Login | Ctrl3elm</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="ambient ambient-three"></div>
+  <main class="auth-layout">
+    <section class="brand-panel">
+      <a class="brand" href="login.html" aria-label="Ctrl3elm home">
+    <img src="logo.png" alt="Ctrl3elm Logo" class="brand-logo">
+
+      </a>
+      <p class="brand-kicker">EDUCATIONAL TECHNOLOGY</p>
+      <div class="brand-copy">
+        <span class="eyebrow"><span class="eyebrow-dot"></span> YOUR LEARNING SPACE</span>
+        <h1>Learn smarter.<br><span>Achieve more.</span></h1>
+        <p>One place for your courses, study plans, and exam practice.</p>
+      </div>
+      <div class="mini-orbit orbit-a"></div>
+      <div class="mini-orbit orbit-b"></div>
+      <div class="brand-footer">© 2026 Ctrl3elm. Built for curious minds.</div>
+    </section>
+
+    <section class="form-panel">
+      <div class="glass-card">
+  <a class="brand" href="login.html" aria-label="Ctrl3elm home">
+    <img src="logo.png" alt="Ctrl3elm Logo" class="brand-logo">
+    </a>
+        <div class="form-heading">
+          <span class="eyebrow">WELCOME BACK</span>
+          <h2>Sign in to your account</h2>
+          <p>Continue where your learning journey left off.</p>
+        </div>
+
+        <form id="loginForm" class="auth-form">
+          <label for="email">Email address</label>
+          <div class="input-wrap">
+            <span class="field-icon">✉</span>
+            <input id="email" name="email" type="email" placeholder="name@example.com" autocomplete="email" required>
+          </div>
+
+          <label for="password">Password</label>
+          <div class="input-wrap">
+            <span class="field-icon">⌑</span>
+            <input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required minlength="6">
+            <button class="password-toggle" type="button" aria-label="Show password" data-toggle="password">Show</button>
+          </div>
+
+          <div class="form-options">
+            <label class="check-label"><input type="checkbox" name="remember"> <span>Remember me</span></label>
+            <a href="#" class="text-link" id="forgotLink">Forgot password?</a>
+          </div>
+
+          <button class="primary-btn" type="submit">Sign in <span>→</span></button>
+          <p class="form-feedback" id="formFeedback" aria-live="polite"></p>
+        </form>
+
+        <p class="switch-auth">Don't have an account? <a href="signup.html">Create account</a></p>
+        <div class="secure-note"><span class="lock">⌑</span> Your learning space, protected.</div>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

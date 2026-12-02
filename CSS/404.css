@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Patua+One&family=Redaction+35&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Cabin+Sketch:wght@400;700&family=Kaushan+Script&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+
+
+:root {
+    --primary-orange: hsl(31, 100%, 48%);
+    --dark-orange: #ea5606;
+    --deep-navy: #0B132B;
+    --slate-blue: #1E2A44;
+    --cool-gray: #94A3B8;
+    --light-gray: #F8FAFC;
+}
+html{
+    scroll-behavior: smooth;
+}
+* {
+    box-sizing: border-box;
+}
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+    position: relative;
+    isolation: isolate;
+    margin: 0;
+    padding: 0;
+    background-color: var(--deep-navy);
+    color: var(--light-gray);
+    font-family: patua one, sans-serif;
+     
+}
+
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    background-image: url("../assets/images/ctrl3elmicon.png");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    filter: blur(8px);
+    opacity: 0.25;
+    top: 50%;
+    right: -100px;
+    transform: translateY(-50%);
+    z-index: -1;
+    pointer-events: none;
+}
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 5%;
+background-color: var(--slate-blue);
+}
+.logo1 img {
+    width: 200px;
+   align-items: center; 
+
+    object-fit: contain;
+   
+}
+.error-page {
+    text-align: center;
+    padding: 80px 20px;
+}
+.error-page img {
+    width: 1000px;
+    max-width: 100%;
+    margin-bottom:3px;
+}
+.error-page h1 {
+    font-size: 70px;
+    margin-bottom: 10px;
+    font-family: 'Redaction 35', serif;
+    color: white;}
+    .error-page p {
+    font-size: 17px;}
+.home-btn {
+    display: inline-block;
+    background-color: var(--dark-orange);
+    color: white;
+    text-decoration: none;
+    padding: 14px 40px;
+    border-radius: 8px;
+    font-size: 18px;
+    font-weight: bold;
+    margin-top: 25px;
+    transition: all 0.3s ease;
+    height: auto;
+    width: auto;
+
+}
+.home-link:hover img {
+   transform: translateY(-4px);
+    box-shadow: 0 6px 18px  --slate-blue(19, 18, 18, 0.3);
+    transition: all 0.3s ease;
+
+}
+.home-btn:hover {
+    background-color: hsl(29, 100%, 66%);
+    transform: translateY(-4px);
+    box-shadow: 0 6px 18px rgba(255, 122, 0, 0.3);
+}
+footer {
+     background-color: var(--slate-blue);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 30px;
+    
+    padding: 50px 5% 20px;
+    margin-top: 60px;
+}
+.footer-bottom {
+    width: 100%;
+    text-align: center;
+    border-top: 1px solid var(--cool-gray);
+    margin-top: 30px;
+    padding-top: 20px;
+}
+.footer-section h2 {
+    color: var(--primary-orange);
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+.footer-section p {
+    color: var(--cool-gray);
+    font-size: 15px;
+    line-height: 1.7;
+    max-width: 300px;
+}
+.footer-section a {
+    color: var(--cool-gray);
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s;
+}
+.footer-section a:hover {
+    color: var(--primary-orange);
+}
+.footer-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.footer-section li {
+    margin-bottom: 12px;
+}
+.footer-section.contact a {
+    display: block;
+    margin-bottom: 12px;
+}
+.footer-bottom p {
+    color: var(--cool-gray);
+    font-size: 14px;
+    margin: 0;
+}
+.footer-section {
+    flex: 1;
+    min-width: 200px;
+}
+footer {
+    margin-top: 80px;
+}
+@media (max-width: 600px) {
+
+    .intro h1 {
+        font-size: 30px;
+    }
+
+    .welcome-logo {
+        width: 150px;
+    }
+
+    .start-btn {
+        padding: 14px 30px;
+        font-size: 16px;
+    }
+
+}

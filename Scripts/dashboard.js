@@ -1,3 +1,139 @@
+// Geting data from API
+let users = [];
+let currentLoggenInUser = "";
+
+let coursesCardData = [];
+let coursesDataBase = {};
+
+async function loadAllData() {
+    try{
+        const [usersData,courseCard,coursesData,login] = await Promise.all([
+            fetch("http://localhost:3000/users"),
+            fetch("http://localhost:3000/coursesCardData"),
+            fetch("http://localhost:3000/coursesDataBase"),
+            fetch("http://localhost:3000/CurruntLoggedInUserIndex")
+        ])
+
+        users = await usersData.json();
+        coursesCardData = await courseCard.json();
+        let getFUllcourseData = await coursesData.json();
+        coursesDataBase = getFUllcourseData[0];
+        let logInInfo = await login.json();
+        console.log(logInInfo[0].userIndex);
+
+        currentLoggenInUser = users[logInInfo[0].userIndex];
+        let usernameTEXT = document.getElementById("username");
+        usernameTEXT.textContent = currentLoggenInUser.username;
+        exploreCoursesDisplay();
+        loadingBox.forEach(element => {
+        element.classList.add("disappear");
+        myCoursesLoading ();
+        displayTable();
+        showAllTasksFromData()
+    })
+    }catch(error){ 
+        console.log(error);
+    }
+}
+loadAllData();
+
+// For loading animation
+let loadingBox = document.querySelectorAll(".sk-chase");
+
+// async function getUsers(){
+//     try{
+//         const response = await fetch ("http://localhost:3000/users");
+//         users = await response.json();
+        
+//         currentLoggenInUser = users[0];
+//         let usernameTEXT = document.getElementById("username");
+//         usernameTEXT.textContent = currentLoggenInUser.username;
+//         displayTable();
+//     }catch(error){
+//         console.log(error);
+//     }
+//     loadingBox.forEach(element => {
+//         element.classList.add("disappear");
+//     })
+// }
+// getUsers()
+
+
+// async function getCourseCardsData(){
+//     try{
+//         const response = await fetch ("http://localhost:3000/coursesCardData");
+//         coursesCardData = await response.json();
+        
+//         myCoursesLoading ();
+//         exploreCoursesDisplay();
+//     }catch(error){
+//         console.log(error);
+//     }
+//     loadingBox.forEach(element => {
+//         element.classList.add("disappear");
+//     })
+// }
+// getCourseCardsData();
+
+
+
+// async function getCourseDataBase(){
+//     try{
+//         const response = await fetch ("http://localhost:3000/coursesDataBase");
+//         const returnedFullCourses = await response.json();
+
+//         coursesDataBase = returnedFullCourses[0];
+//         showAllTasksFromData()
+//     }catch(error){
+//         console.log(error);
+//     }
+//     loadingBox.forEach(element => {
+//         element.classList.add("disappear");
+//     })
+// }
+// getCourseDataBase();
+
+
+
+
+// Users data base object
+
+// let users = [
+//     {userID : "0001" , username : "demo User" , pass : "12345678" , courses : ["Data mining"] , tasks : [["Sat task"],["Sun task 1" , "Sun task 2"],["Task 12"],["Tue task"],["Wed task"],["Task 14"],["fri"]]},
+//     {userID : "0002" , username : "demo User2" , pass : "12345678" , courses : ["Web Development"] , tasks : [[],[],[],[],[],[],[]]}
+// ]
+
+
+// Courses cards data base
+// coursesCardData = [
+//     {courseID: "1" , name : "Web Development" , desc : "Learn how to make webpages and websites from scratch." , img : "Images/web_dev_course.jpe" , codes : ["CTweb00001" , "CTweb00002" , "CTweb00003"] , usedCodes : []},
+//     {courseID: "2", name : "Data Base" , desc : "Learn how to manage data bases with fundemtal concepts of data." , img : "Images/data_base_course.jpe" , codes : ["CTdb00001" , "CTdb00002" , "CTdb00003"] , usedCodes : []},
+//     {courseID: "3" , name : "Data mining" , desc : "Learn how to manage data bases with fundemtal concepts of data." , img : "Images/data_mining_course.jpe" , codes : ["CTdm00001" , "CTdm00002" , "CTdm00003"] , usedCodes : []}
+// ]
+
+//Courses data base object
+// let coursesDataBase = {
+//     "Web Development" : [
+//     {title: "API" , desc: "Learn how to make an fake API key for learning" , url:"https://www.youtube.com/embed/YgyaWpa_6C8"},
+//     {title: "HTML & css basics" , desc: "Learn how to make webpages from scratch." , url:"https://www.youtube.com/embed/LSIlFrB1TZU?si=Nj7cgsyjYcOnBIBD"}
+//     ],
+
+//     "Data Base" : [
+//     {title: "Intro to DB" , desc: "Introduction to how to solve databases" , url:"https://www.youtube.com/embed/ZixbViadUpg?si=-t9mHQbwEpzL5UVV"},
+//     {title: "Query language" , desc: "Learn How to use query language" , url:"https://www.youtube.com/embed/xlkmrA2mFjg?si=ZyeSkW8X4XKD7b7u"}
+//     ],
+
+//     "Data mining" : [
+//         {title: "Lectures 1&2" , desc: "Intro to data mining" , url: "https://www.youtube.com/embed/wYfStX0ZdIQ?si=35x288iywTmyoXCR"},
+//         {title: "Lectures 3&4" , desc: "Intro to data mining" , url: "https://www.youtube.com/embed/jfmtdCl0Tqk?si=jn3LOvoKR1gXhz7o"},
+//         {title: "Data Mining Genetic algorithm" , desc: "Lecture 8" , url: "https://www.youtube.com/embed/ccULLQ5J76Q?si=8Sh3rsZT97swa6G2"},
+//         {title: "Data Ware House part 1" , desc: "Lecture 9" , url: "https://www.youtube.com/embed/kjmcIk2yTrQ?si=YpGzPBmmi1jD2vB_"},
+//         {title: "Data ware house building" , desc: "Lecture 10" , url: "https://www.youtube.com/embed/ihEPxRD85_I?si=3O6geG-RaYAqkm2M"}
+//     ]
+// }
+
+
+
 // Sript for navigation between tabs 
 
 // buttons intiallizing
@@ -163,72 +299,6 @@ swResetBtn.addEventListener("click", () => {
 
 
 
-// Users data base object
-let users = {
-    "0001" : [
-        {username : "demo User" , pass : "12345678" , courses : ["Data mining"] , tasks : [["Sat task"],["Sun task 1" , "Sun task 2"],["Task 12"],["Tue task"],["Wed task"],["Task 14"],["fri"]]}
-    ],
-    "0002" : [
-        {username : "demo User2" , pass : "12345678" , courses : ["Web Development"] , tasks : [[],[],[],[],[],[],[]]}
-    ]
-}
-let currentLoggenInUser = users["0001"];
-let usernameTEXT = document.getElementById("username");
-usernameTEXT.textContent = currentLoggenInUser[0].username;
-
-
-// For loading animation
-let loadingBox = document.querySelectorAll(".sk-chase");
-
-// Geting data from API
-let coursesCardData = [];
-async function getCourseCardsData(){
-    try{
-        const response = await fetch ("https://6b0d15b5895470b8a15f9332.mockapi.io/CoursesData/coursesCardData");
-        coursesCardData = await response.json();
-
-        myCoursesLoading ();
-        exploreCoursesDisplay();
-    }catch(error){
-        console.log(error);
-    }
-    loadingBox.forEach(element => {
-        element.classList.add("disappear");
-    })
-}
-getCourseCardsData();
-
-
-
-
-// Courses cards data base
-// let coursesCardData = [
-//     {courseID: "1" , name : "Web Development" , desc : "Learn how to make webpages and websites from scratch." , img : "Images/web_dev_course.jpe" , codes : ["CTweb00001" , "CTweb00002" , "CTweb00003"] , usedCodes : []},
-//     {courseID: "2", name : "Data Base" , desc : "Learn how to manage data bases with fundemtal concepts of data." , img : "Images/data_base_course.jpe" , codes : ["CTdb00001" , "CTdb00002" , "CTdb00003"] , usedCodes : []},
-//     {courseID: "3" , name : "Data mining" , desc : "Learn how to manage data bases with fundemtal concepts of data." , img : "Images/data_mining_course.jpe" , codes : ["CTdm00001" , "CTdm00002" , "CTdm00003"] , usedCodes : []}
-// ]
-
-//Courses data base object
-let coursesDataBase = {
-    "Web Development" : [
-    {title: "API" , desc: "Learn how to make an fake API key for learning" , url:"https://www.youtube.com/embed/YgyaWpa_6C8"},
-    {title: "HTML & css basics" , desc: "Learn how to make webpages from scratch." , url:"https://www.youtube.com/embed/LSIlFrB1TZU?si=Nj7cgsyjYcOnBIBD"}
-    ],
-
-    "Data Base" : [
-    {title: "Intro to DB" , desc: "Introduction to how to solve databases" , url:"https://www.youtube.com/embed/ZixbViadUpg?si=-t9mHQbwEpzL5UVV"},
-    {title: "Query language" , desc: "Learn How to use query language" , url:"https://www.youtube.com/embed/xlkmrA2mFjg?si=ZyeSkW8X4XKD7b7u"}
-    ],
-
-    "Data mining" : [
-        {title: "Lectures 1&2" , desc: "Intro to data mining" , url: "https://www.youtube.com/embed/wYfStX0ZdIQ?si=35x288iywTmyoXCR"},
-        {title: "Lectures 3&4" , desc: "Intro to data mining" , url: "https://www.youtube.com/embed/jfmtdCl0Tqk?si=jn3LOvoKR1gXhz7o"},
-        {title: "Data Mining Genetic algorithm" , desc: "Lecture 8" , url: "https://www.youtube.com/embed/ccULLQ5J76Q?si=8Sh3rsZT97swa6G2"},
-        {title: "Data Ware House part 1" , desc: "Lecture 9" , url: "https://www.youtube.com/embed/kjmcIk2yTrQ?si=YpGzPBmmi1jD2vB_"},
-        {title: "Data ware house building" , desc: "Lecture 10" , url: "https://www.youtube.com/embed/ihEPxRD85_I?si=3O6geG-RaYAqkm2M"}
-    ]
-}
-
 
 
 // To display courses on HTML
@@ -262,21 +332,9 @@ courseCards.forEach(card => {
 
 //My courses part
 let curruntUserCoursesContainer = document.getElementById("myCoursesContainer");
-let myCourses = currentLoggenInUser[0].courses;
-coursesCardData.forEach(course => {
-    myCourses.forEach(element => {
-        if(course.name === element){
-            let courseCardImported = ` <div class="course-card glass-card">
-                <img src="${course.img}" alt="Course_Image">
-                <h3>${course.name}</h3>
-                <p>${course.desc}</p>
-                <button class="viewCourseBTN">View Course</button>
-            </div> `
-            curruntUserCoursesContainer.insertAdjacentHTML('beforeend' , courseCardImported);
-        }
-    });
-});
+
 function myCoursesLoading (){
+    let myCourses = currentLoggenInUser.courses;
     curruntUserCoursesContainer.innerHTML = ""
     coursesCardData.forEach(course => {
     myCourses.forEach(element => {
@@ -413,13 +471,13 @@ codeConfirmBTN.addEventListener("click" , ()=>{
                 let courseAlreadyCheck = false;
                 if(code === enteredCode){
                     codeCheckFor = true;
-                    currentLoggenInUser[0].courses.forEach(element => {
+                    currentLoggenInUser.courses.forEach(element => {
                         if(courseTitle === element){
                             courseAlreadyCheck = true;
                         }
                     });
                     if(courseAlreadyCheck === false){
-                        currentLoggenInUser[0].courses.push(courseTitle);
+                        currentLoggenInUser.courses.push(courseTitle);
                         addPopup.classList.add("disappear");
                         popupContainer.classList.add("disappear");
                         window.alert("Course added succussfully!")
@@ -455,7 +513,7 @@ let selectedDayTask = document.getElementById("tasksADDITIONDay");
 let taskCancelBTN = document.getElementById("taskCancelBTN");
 let taskAddBTN = document.getElementById("taskAdditionBTN");
 let editTableBTN = document.getElementById("tableEditBTN");
-let userSavedTasks = currentLoggenInUser[0].tasks;
+let userSavedTasks = currentLoggenInUser.tasks;
 
 taskCancelBTN.addEventListener("click" , ()=>{
     addTaskPOPUP.classList.add("disappear");
@@ -475,7 +533,7 @@ taskAddBTN.addEventListener("click" , ()=> {
         console.log(day);
         let taskPlaceInTable = "";
         let tasksWritten = "";
-        let userSavedTasks = currentLoggenInUser[0].tasks;
+        let userSavedTasks = currentLoggenInUser.tasks;
         switch (day) {
             case "1":
                 taskPlaceInTable = document.getElementById("task1");
@@ -640,118 +698,121 @@ taskAddBTN.addEventListener("click" , ()=> {
 // For loading tasks in the To do list
 // day already declared up 
 
-let tasksWritten = "";
-let toDoContainer = document.getElementById("todoTasksInner");
-let allTodaytasks = currentLoggenInUser[0].tasks[0];
-let taskPlaceInTable = "";
-switch (dayOfWeek) {
-    case 0:
-        allTodaytasks = currentLoggenInUser[0].tasks[1];
-        allTodaytasks.forEach(element => {
-            let todoTask = `
-            <div class="task">
-            <input type="checkbox">
-            <label>${element}</label>
-            </div>
-            `
-            toDoContainer.insertAdjacentHTML('beforeend' , todoTask);
-        });
-        break;
-    
-    case 1:
-        allTodaytasks = currentLoggenInUser[0].tasks[2];
-        allTodaytasks.forEach(element => {
-            let todoTask = `
-            <div class="task">
+function showAllTasksFromData(){
+    let tasksWritten = "";
+    let toDoContainer = document.getElementById("todoTasksInner");
+    let allTodaytasks = currentLoggenInUser.tasks[0];
+    let taskPlaceInTable = "";
+    switch (dayOfWeek) {
+        case 0:
+            allTodaytasks = currentLoggenInUser.tasks[1];
+            allTodaytasks.forEach(element => {
+                let todoTask = `
+                <div class="task">
                 <input type="checkbox">
                 <label>${element}</label>
-            </div>
-            `
-            taskPlaceInTable = document.getElementById("task3");
-            tasksWritten = `
-                <p> ${element} </p>
+                </div>
                 `
-            toDoContainer.insertAdjacentHTML('beforeend' , todoTask);
-        });
-        break;
-    
-    case 2:
-        allTodaytasks = currentLoggenInUser[0].tasks[3];
-        allTodaytasks.forEach(element => {
-            let todoTask = `
-            <div class="task">
-                <input type="checkbox">
-                <label>${element}</label>
-            </div>
-            `
-            toDoContainer.insertAdjacentHTML('beforeend' , todoTask);
-        });
-        break;
-    
-    case 3:
-        allTodaytasks = currentLoggenInUser[0].tasks[4];
-        allTodaytasks.forEach(element => {
-            let todoTask = `
-            <div class="task">
-                <input type="checkbox">
-                <label>${element}</label>
-            </div>
-            `
-            toDoContainer.insertAdjacentHTML('beforeend' , todoTask);
-        });
-        break;
-    
-    case 4:
-        allTodaytasks = currentLoggenInUser[0].tasks[5];
-        allTodaytasks.forEach(element => {
-            let todoTask = `
-            <div class="task">
-                <input type="checkbox">
-                <label>${element}</label>
-            </div>
-            `
-            toDoContainer.insertAdjacentHTML('beforeend' , todoTask);
-        });
-        break;
-    
-    case 5:
-        allTodaytasks = currentLoggenInUser[0].tasks[6];
-        allTodaytasks.forEach(element => {
-            let todoTask = `
-            <div class="task">
-                <input type="checkbox">
-                <label>${element}</label>
-            </div>
-            `
-            toDoContainer.insertAdjacentHTML('beforeend' , todoTask);
-        });
-        break;
-    
-    case 6:
-        allTodaytasks = currentLoggenInUser[0].tasks[0];
-        allTodaytasks.forEach(element => {
-            let todoTask = `
-            <div class="task">
-                <input type="checkbox">
-                <label>${element}</label>
-            </div>
-            `
-            toDoContainer.insertAdjacentHTML('beforeend' , todoTask);
-        });
-        break;
-    default:
-        break;
-}
+                toDoContainer.insertAdjacentHTML('beforeend' , todoTask);
+            });
+            break;
+        
+        case 1:
+            allTodaytasks = currentLoggenInUser.tasks[2];
+            allTodaytasks.forEach(element => {
+                let todoTask = `
+                <div class="task">
+                    <input type="checkbox">
+                    <label>${element}</label>
+                </div>
+                `
+                taskPlaceInTable = document.getElementById("task3");
+                tasksWritten = `
+                    <p> ${element} </p>
+                    `
+                toDoContainer.insertAdjacentHTML('beforeend' , todoTask);
+            });
+            break;
+        
+        case 2:
+            allTodaytasks = currentLoggenInUser.tasks[3];
+            allTodaytasks.forEach(element => {
+                let todoTask = `
+                <div class="task">
+                    <input type="checkbox">
+                    <label>${element}</label>
+                </div>
+                `
+                toDoContainer.insertAdjacentHTML('beforeend' , todoTask);
+            });
+            break;
+        
+        case 3:
+            allTodaytasks = currentLoggenInUser.tasks[4];
+            allTodaytasks.forEach(element => {
+                let todoTask = `
+                <div class="task">
+                    <input type="checkbox">
+                    <label>${element}</label>
+                </div>
+                `
+                toDoContainer.insertAdjacentHTML('beforeend' , todoTask);
+            });
+            break;
+        
+        case 4:
+            allTodaytasks = currentLoggenInUser.tasks[5];
+            allTodaytasks.forEach(element => {
+                let todoTask = `
+                <div class="task">
+                    <input type="checkbox">
+                    <label>${element}</label>
+                </div>
+                `
+                toDoContainer.insertAdjacentHTML('beforeend' , todoTask);
+            });
+            break;
+        
+        case 5:
+            allTodaytasks = currentLoggenInUser.tasks[6];
+            allTodaytasks.forEach(element => {
+                let todoTask = `
+                <div class="task">
+                    <input type="checkbox">
+                    <label>${element}</label>
+                </div>
+                `
+                toDoContainer.insertAdjacentHTML('beforeend' , todoTask);
+            });
+            break;
+        
+        case 6:
+            allTodaytasks = currentLoggenInUser.tasks[0];
+            allTodaytasks.forEach(element => {
+                let todoTask = `
+                <div class="task">
+                    <input type="checkbox">
+                    <label>${element}</label>
+                </div>
+                `
+                toDoContainer.insertAdjacentHTML('beforeend' , todoTask);
+            });
+            break;
+        default:
+            break;
+    }
+};
+
 
 
 // To do display in the table
 
 function displayTable(){
 
-    allTodaytasks = currentLoggenInUser[0].tasks;
+    allTodaytasks = currentLoggenInUser.tasks;
     
         // SAT
-        allTodaytasks = currentLoggenInUser[0].tasks[0];
+        allTodaytasks = currentLoggenInUser.tasks[0];
         taskPlaceInTable = document.getElementById("task1");
         taskPlaceInTable.textContent = "";
         allTodaytasks.forEach(element => {
@@ -765,7 +826,7 @@ function displayTable(){
         // SUN
         taskPlaceInTable = document.getElementById("task2");
         taskPlaceInTable.textContent = "";
-        allTodaytasks = currentLoggenInUser[0].tasks[1];
+        allTodaytasks = currentLoggenInUser.tasks[1];
         allTodaytasks.forEach(element => {
             taskPlaceInTable = document.getElementById("task2");
             tasksWritten = `
@@ -774,7 +835,7 @@ function displayTable(){
                 taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
             });
         // MON
-        allTodaytasks = currentLoggenInUser[0].tasks[2];
+        allTodaytasks = currentLoggenInUser.tasks[2];
         taskPlaceInTable = document.getElementById("task3");
         taskPlaceInTable.textContent = "";
         allTodaytasks.forEach(element => {
@@ -788,7 +849,7 @@ function displayTable(){
         // TUE
         taskPlaceInTable = document.getElementById("task4");
         taskPlaceInTable.textContent = "";
-        allTodaytasks = currentLoggenInUser[0].tasks[3];
+        allTodaytasks = currentLoggenInUser.tasks[3];
         allTodaytasks.forEach(element => {
             taskPlaceInTable = document.getElementById("task4");
             
@@ -800,7 +861,7 @@ function displayTable(){
         // WED
             taskPlaceInTable = document.getElementById("task5");
             taskPlaceInTable.textContent = "";
-            allTodaytasks = currentLoggenInUser[0].tasks[4];
+            allTodaytasks = currentLoggenInUser.tasks[4];
             allTodaytasks.forEach(element => {
             taskPlaceInTable = document.getElementById("task5");
             taskPlaceInTable.textContent = "";
@@ -812,7 +873,7 @@ function displayTable(){
         // THU
         taskPlaceInTable = document.getElementById("task6");
         taskPlaceInTable.textContent = "";
-        allTodaytasks = currentLoggenInUser[0].tasks[5];
+        allTodaytasks = currentLoggenInUser.tasks[5];
         allTodaytasks.forEach(element => {
             taskPlaceInTable = document.getElementById("task6");
             
@@ -824,7 +885,7 @@ function displayTable(){
         // FRI
         taskPlaceInTable = document.getElementById("task7");
         taskPlaceInTable.textContent = "";
-        allTodaytasks = currentLoggenInUser[0].tasks[6];
+        allTodaytasks = currentLoggenInUser.tasks[6];
         allTodaytasks.forEach(element => {
             taskPlaceInTable = document.getElementById("task7");
             
@@ -835,7 +896,7 @@ function displayTable(){
             });
 
 }
-displayTable();
+
     
 
 
@@ -850,8 +911,29 @@ toDoContainer.addEventListener("change" , (event)=>{
     if (!selectedTask) return;
     let taskIndex = Array.from(toDoContainer.children).indexOf(selectedTask);
     selectedTask.remove();
-    currentLoggenInUser[0].tasks[today].splice(taskIndex,1);
-    console.log(currentLoggenInUser[0].tasks[today][0]);
+    currentLoggenInUser.tasks[today].splice(taskIndex,1);
+    console.log(currentLoggenInUser.tasks[today][0]);
     console.log(taskIndex);
     displayTable();
+    let IDforCurruntuser = currentLoggenInUser.userID;
+    async function editTasksinData(){
+        try{
+            const response = await fetch("http://localhost:3000/users/${IDforCurruntuser}" ,{
+                method: "PATCH",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    courses : currentLoggenInUser.courses
+                })
+        });
+
+            console.log("test");
+        if (!response.ok) {
+            console.log("Failed to update user courses");
+        }
+        }catch(error){
+            console.log(error);
+        }
+    }
 })

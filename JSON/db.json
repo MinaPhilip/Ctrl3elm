@@ -1,0 +1,207 @@
+{
+  "users": [
+    {
+      "userID": "0001",
+      "name": "Demo 1",
+      "username": "demo_User",
+      "email": "user1@test.cc",
+      "pass": "12345678",
+      "courses": [
+        "Data mining"
+      ],
+      "tasks": [
+        [
+          "Sat task"
+        ],
+        [
+          "Sun task 1",
+          "Sun task 2"
+        ],
+        [
+          "Task 12"
+        ],
+        [
+          "Tue task"
+        ],
+        [
+          "Wed task"
+        ],
+        [
+          "Task 14"
+        ],
+        [
+          "fri"
+        ]
+      ],
+      "id": "PPHgFk9srjE"
+    },
+    {
+      "userID": "0002",
+      "name": "Demo 2",
+      "username": "demo_User2",
+      "email": "user2@test.cc",
+      "pass": "12345678",
+      "courses": [
+        "Web Development"
+      ],
+      "tasks": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "id": "Hsv_NXoZ4_E"
+    },
+    {
+      "userID": 3,
+      "name": "Test server",
+      "username": "test",
+      "email": "test@serve.cc",
+      "pass": "12345678",
+      "courses": [
+        ""
+      ],
+      "tasks": [
+        [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+      ],
+      "id": "CH09zMUXI8Y"
+    },
+    {
+      "userID": 4,
+      "name": "test2",
+      "username": "testaccount",
+      "email": "test2@server.com",
+      "pass": "12345678",
+      "courses": [
+        ""
+      ],
+      "tasks": [
+        [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+      ],
+      "id": "ixvITs2jmVA"
+    }
+  ],
+  "coursesCardData": [
+    {
+      "courseID": "1",
+      "name": "Web Development",
+      "desc": "Learn how to make webpages and websites from scratch.",
+      "img": "Images/web_dev_course.jpe",
+      "codes": [
+        "CTweb00001",
+        "CTweb00002",
+        "CTweb00003"
+      ],
+      "usedCodes": [],
+      "id": "uhMdpktMnWM"
+    },
+    {
+      "courseID": "2",
+      "name": "Data Base",
+      "desc": "Learn how to manage data bases with fundemtal concepts of data.",
+      "img": "Images/data_base_course.jpe",
+      "codes": [
+        "CTdb00001",
+        "CTdb00002",
+        "CTdb00003"
+      ],
+      "usedCodes": [],
+      "id": "97p8pjJtEZQ"
+    },
+    {
+      "courseID": "3",
+      "name": "Data mining",
+      "desc": "Learn how to manage data bases with fundemtal concepts of data.",
+      "img": "Images/data_mining_course.jpe",
+      "codes": [
+        "CTdm00001",
+        "CTdm00002",
+        "CTdm00003"
+      ],
+      "usedCodes": [],
+      "id": "qDP_z0bEu0Q"
+    }
+  ],
+  "coursesDataBase": [
+    {
+      "Web Development": [
+        {
+          "title": "API",
+          "desc": "Learn how to make an fake API key for learning",
+          "url": "https://www.youtube.com/embed/YgyaWpa_6C8"
+        },
+        {
+          "title": "HTML & css basics",
+          "desc": "Learn how to make webpages from scratch.",
+          "url": "https://www.youtube.com/embed/LSIlFrB1TZU?si=Nj7cgsyjYcOnBIBD"
+        }
+      ],
+      "Data Base": [
+        {
+          "title": "Intro to DB",
+          "desc": "Introduction to how to solve databases",
+          "url": "https://www.youtube.com/embed/ZixbViadUpg?si=-t9mHQbwEpzL5UVV"
+        },
+        {
+          "title": "Query language",
+          "desc": "Learn How to use query language",
+          "url": "https://www.youtube.com/embed/xlkmrA2mFjg?si=ZyeSkW8X4XKD7b7u"
+        }
+      ],
+      "Data mining": [
+        {
+          "title": "Lectures 1&2",
+          "desc": "Intro to data mining",
+          "url": "https://www.youtube.com/embed/wYfStX0ZdIQ?si=35x288iywTmyoXCR"
+        },
+        {
+          "title": "Lectures 3&4",
+          "desc": "Intro to data mining",
+          "url": "https://www.youtube.com/embed/jfmtdCl0Tqk?si=jn3LOvoKR1gXhz7o"
+        },
+        {
+          "title": "Data Mining Genetic algorithm",
+          "desc": "Lecture 8",
+          "url": "https://www.youtube.com/embed/ccULLQ5J76Q?si=8Sh3rsZT97swa6G2"
+        },
+        {
+          "title": "Data Ware House part 1",
+          "desc": "Lecture 9",
+          "url": "https://www.youtube.com/embed/kjmcIk2yTrQ?si=YpGzPBmmi1jD2vB_"
+        },
+        {
+          "title": "Data ware house building",
+          "desc": "Lecture 10",
+          "url": "https://www.youtube.com/embed/ihEPxRD85_I?si=3O6geG-RaYAqkm2M"
+        }
+      ],
+      "id": "fB6wMI1PBd4"
+    }
+  ],
+  "CurruntLoggedInUserIndex": [
+    {
+      "id": "0",
+      "userIndex": 2
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
