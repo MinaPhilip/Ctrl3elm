@@ -1,0 +1,100 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "title": "a title",
+      "views": 100
+    },
+    {
+      "id": "2",
+      "title": "another title",
+      "views": 200
+    },
+    {
+      "id": "qEf4IHQwm7Y",
+      "name": "Mina Philip",
+      "username": "mina_philip",
+      "email": "minaphilip272@gmail.com",
+      "password": "12345678",
+      "courses": [
+        "2"
+      ],
+      "tasks": [
+        [],
+        [
+          "سسسسشششششش"
+        ],
+        [],
+        [],
+        [],
+        [],
+        []
+      ]
+    }
+  ],
+  "courses": [
+    {
+      "id": "1",
+      "name": "Data Base",
+      "desc": "Database course",
+      "img": "database.jpg",
+      "codes": [],
+      "usedCodes": [],
+      "videos": [
+        {
+          "title": "Intro to DB",
+          "desc": "Introduction to how to solve databases",
+          "url": "https://www.youtube.com/embed/ZixbViadUpg?si=-t9mHQbwEpzL5UVV"
+        },
+        {
+          "title": "Query language",
+          "desc": "Learn how to use query language",
+          "url": "https://www.youtube.com/embed/xlkmrA2mFjg?si=ZyeSkW8X4XKD7b7u"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "Data mining",
+      "desc": "Data mining course",
+      "img": "datamining.jpg",
+      "codes": [
+        "123"
+      ],
+      "usedCodes": [
+        "123"
+      ],
+      "videos": [
+        {
+          "title": "Lectures 1&2",
+          "desc": "Intro to data mining",
+          "url": "https://www.youtube.com/embed/wYfStX0ZdIQ?si=35x288iywTmyoXCR"
+        },
+        {
+          "title": "Lectures 3&4",
+          "desc": "Intro to data mining",
+          "url": "https://www.youtube.com/embed/jfmtdCl0Tqk?si=jn3LOvoKR1gXhz7o"
+        },
+        {
+          "title": "Data Mining Genetic algorithm",
+          "desc": "Lecture 8",
+          "url": "https://www.youtube.com/embed/ccULLQ5J76Q?si=8Sh3rsZT97swa6G2"
+        },
+        {
+          "title": "Data Ware House part 1",
+          "desc": "Lecture 9",
+          "url": "https://www.youtube.com/embed/kjmcIk2yTrQ?si=YpGzPBmmi1jD2vB_"
+        },
+        {
+          "title": "Data ware house building",
+          "desc": "Lecture 10",
+          "url": "https://www.youtube.com/embed/ihEPxRD85_I?si=3O6geG-RaYAqkm2M"
+        }
+      ]
+    }
+  ],
+  "profile": {
+    "name": "typicode"
+  },
+  "$schema": "./node_modules/json-server/schema.json"
+}

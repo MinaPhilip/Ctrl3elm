@@ -4,19 +4,85 @@ body{
     padding: 0;
     scroll-behavior: smooth;
     min-height: 100vh;
+    transition: 0.5s ease;
 }
 
-/* for animated background  */
-#vanta-bg{
-    position: fixed;
-    top: 0;
+
+
+
+/* FOr light mode */
+body.lightMode .dNav-active {
+    color: #0B132B !important;
+    border: 1px solid #0B132B !important;
+    background-color: #7e9aed49 !important;
+}
+body.lightMode .timer-btns-container button:hover{
+    background-color: #0B132B;
+}
+body.lightMode .stopwatch p{
+    color: #000;
+}
+body.lightMode  .timer p{
+    color: #000;
+}
+
+
+/* For loading animation */
+.sk-chase {
+    width: 40px;
+    height: 40px;
+    position: relative;
+    margin: 0 auto;
+    animation: sk-chase 2.5s infinite linear both;
+}
+
+.sk-chase-dot {
+    width: 100%;
+    height: 100%;
+    position: absolute;
     left: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: -1;        
-    pointer-events: none; 
+    top: 0; 
+    animation: sk-chase-dot 2.0s infinite ease-in-out both; 
 }
 
+.sk-chase-dot:before {
+    content: '';
+    display: block;
+    width: 25%;
+    height: 25%;
+    background-color: #fff;
+    border-radius: 100%;
+    animation: sk-chase-dot-before 2.0s infinite ease-in-out both; 
+}
+
+.sk-chase-dot:nth-child(1) { animation-delay: -1.1s; }
+.sk-chase-dot:nth-child(2) { animation-delay: -1.0s; }
+.sk-chase-dot:nth-child(3) { animation-delay: -0.9s; }
+.sk-chase-dot:nth-child(4) { animation-delay: -0.8s; }
+.sk-chase-dot:nth-child(5) { animation-delay: -0.7s; }
+.sk-chase-dot:nth-child(6) { animation-delay: -0.6s; }
+.sk-chase-dot:nth-child(1):before { animation-delay: -1.1s; }
+.sk-chase-dot:nth-child(2):before { animation-delay: -1.0s; }
+.sk-chase-dot:nth-child(3):before { animation-delay: -0.9s; }
+.sk-chase-dot:nth-child(4):before { animation-delay: -0.8s; }
+.sk-chase-dot:nth-child(5):before { animation-delay: -0.7s; }
+.sk-chase-dot:nth-child(6):before { animation-delay: -0.6s; }
+
+@keyframes sk-chase {
+    100% { transform: rotate(360deg); } 
+}
+
+@keyframes sk-chase-dot {
+    80%, 100% { transform: rotate(360deg); } 
+}
+
+@keyframes sk-chase-dot-before {
+    50% {
+        transform: scale(0.4); 
+    } 100%, 0% {
+        transform: scale(1.0); 
+    } 
+}
 
 
 
@@ -33,6 +99,7 @@ nav{
     margin: 0 auto;
     top: 0;
     right: 0;
+    z-index: 999;
 }
 .dash-nav-links{
     display: flex;
@@ -42,18 +109,28 @@ nav{
 .dash-nav-links a{
     text-decoration: none;
     font-size: 1.4rem;
-    color: #FF7A00;
-    border: 1px solid #FF7A00;
+    color: #fff;
+    border: 1px solid #fff;
     background-color: rgba(255, 255, 255, 0.1);
     padding: 5px 9%;
     font-weight: 500;
     border-radius: 15px;
     transition: 0.5s ease;
 }
+.darkColors-for-nav{
+    color: #252526 !important;
+    border: 1px solid #252526 !important;
+}
 .dash-nav-links a:hover{
-    color: #E65100;
-    border: 1px solid #E65100;
-    background-color: #725e52a7;
+    color: #15b4ba;
+    border: 1px solid #15b4ba;
+    background-color: #98e0f04c;
+    transition: 0.5s ease;
+}
+.dNav-active{
+    color: #17d8df !important;
+    border: 1px solid #17d8df !important;
+    background-color: #98e0f04c !important;
     transition: 0.5s ease;
 }
 .dash-profile-nav{
@@ -83,7 +160,46 @@ nav{
 .dash-profile-nav i:hover{
     background-color: #8a8a8aca;
 }
-
+/* nav settings */
+.settings-nav{
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    top: 60px;
+    right: 5%;
+    min-height: 50px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.281);
+    backdrop-filter: blur(60px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+.settings-nav label{
+    color: #252526;
+    font-weight: 500;
+}
+.settings-nav a{
+    text-decoration: none;
+    color: rgb(108, 4, 4);
+    background-color: rgba(99, 2, 2, 0.249);
+    border: 1px solid rgb(99, 2, 2);
+    padding: 3px 5px;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+.settings-nav a:hover{
+    background-color: rgba(96, 31, 31, 0.514);
+    transition: 0.2s ease;
+}
+.settings-nav i{
+    user-select: none;
+    color: rgb(99, 2, 2);
+}
+.settings-nav i:hover{
+    background-color: transparent;
+}
 
 
 
@@ -95,24 +211,118 @@ nav{
     flex-direction: row;
     justify-content: space-around;
     margin-top: 50px;
+    flex-wrap: wrap;
 }
 .schedule table{
     width: 70%;
     min-height: 70vh;
     overflow: hidden;
+    padding: 20px;
 }
 .schedule table tr,th,td{
-    border: 1px solid #444444;
+    border: 1px solid #000;
     font-size: 1.5rem;
     /* border-radius: 16px; */
 }
 .schedule td{
     text-align: center;
-    color: #94A3B8;
+    color: #FF7A00;
 }
 .schedule th{
     color: #E65100;
 }
+#tableEditBTN{
+    position: absolute;
+    z-index: 10;
+    left: 5%;
+    top: 15%;
+    font-size: 1.5rem;
+    padding: 5px 10px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+#tableEditBTN:hover{
+    transform: translateY(0px);
+    transition: 0.3s ease;
+    box-shadow: 0 10px 20px #5f5f5f74;
+}
+.taskAdditionPOPUP{
+    position: fixed;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+.taskAdditionPOPUP h4{
+    font-size: 1.5rem;
+    color: #FF7A00;
+}
+.taskAdditionPOPUP label{
+    font-size: 1.2rem;
+    color: #FF7A00;
+    font-weight: 200;
+}
+.taskAdditionPOPUP select, option{
+    font-size: 1rem;
+    border-radius: 10px;
+    padding: 5px 10px;
+}
+.taskAdditionPOPUP select:active , option:active{
+    border: none;
+    outline: none;
+}
+.taskAdditionPOPUP input{
+    border-radius: 10px;
+    border: 1px solid #FF7A00;
+    background-color: #faa04b3e;
+    color: #F8FAFC;
+    font-size: 1.1rem;
+    padding: 10px 20px;
+    transition: 0.2s;
+}
+.taskAdditionPOPUP input:focus-visible{
+    outline: none;
+    border: 1px solid #ff5100;
+    transition: 0.2s;
+}
+#taskAdditionBTN{
+    padding: 5px 10px;
+    border-radius: 10px;
+    font-size: 1.4rem;
+    border: 1px solid #FF7A00;
+    background-color: #FF7A00;
+    color: #F8FAFC;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+#taskAdditionBTN:hover{
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px #4e4e4e8a;
+    transition: 0.3s ease;
+}
+#taskAdditionBTN:active{
+    transform: translateY(0);
+    box-shadow: 0 0 0 #4e4e4e8a;
+}
+#taskCancelBTN{
+    padding: 5px 10px;
+    border-radius: 10px;
+    font-size: 1.4rem;
+    border: 1px solid #FF7A00;
+    background-color: #ff7b004c;
+    color: #F8FAFC;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+#taskCancelBTN:hover{
+    background-color: #ff7b0091;
+    transition: 0.3s ease;
+}
+
+
 
 /* to do list  */
 .to-do-list{
@@ -144,20 +354,21 @@ nav{
 .courses{
     display: flex;
     justify-content: space-around;
-    align-items: center;
+    align-items: flex-start;
     margin-top: 1rem;
-    
 }
 .registered-courses , .exploreCourses{
     display: flex;
-    flex-direction: column;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
     width: 40%;
     padding: 10px 40px;
     flex-wrap: wrap;
-    max-height: 90vh;
 }
 .course-box-heading{
     text-align: center;
+    margin: 20px auto;
     font-size: 1.5rem;
     color: #FF7A00;
 }
@@ -170,9 +381,32 @@ nav{
 }
 .course-card img{
     width: 90%;
+    height: 40%;
     align-self: center;
     border-radius: 20px;
     
+}
+.course-card h3{
+    color: #1E2A44;
+}
+.course-card button{
+    width: 80%;
+    align-self: center;
+    border-radius: 10px;
+    font-size: 1.3rem;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    cursor: pointer;
+    background-color: #1e293b;
+    color: #94a3b8;
+    border: 1px solid #94a3b8;
+    padding: 5px 8px;
+    transition: 0.2s ease;
+}
+.course-card button:hover{
+    background-color: #0B132B;
+    transition: 0.2s ease;
 }
 .coursesCardsContainer{
     display: flex;
@@ -180,3 +414,319 @@ nav{
     flex-wrap: wrap;
     gap: 20px;
 }
+/* Courses play list  */
+.coursePlayList{
+    background-color: #0B132B;
+    padding: 20px;
+    position: fixed;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    top: 0;
+    right: 0;
+    z-index: 1002;
+    height: 100%;
+    box-shadow: -10px 0 20px #040404a2;
+    display: flex;
+    flex-direction: column;
+}
+.coursePlayList h3{
+    color: #FF7A00;
+    font-size: 1.5rem;
+    text-align: center;
+}
+.videoCard{
+    display: flex;
+    flex-direction: column;
+    padding: 5px 10px;
+    margin-bottom: 1rem;
+    user-select: none;
+    cursor: pointer;
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 16px;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    transition: 0.2s ease;
+}
+.videoCard:hover{
+    background-color: rgba(255, 255, 255, 0.352);
+    transition: 0.2s ease;
+    
+}
+.videoCard h5{
+    color: #F8FAFC;
+    font-size: 1rem;
+    font-weight: 200;
+}
+.videoCard p{
+    color: #94A3B8;
+}
+.videoCard i{
+    color: #15b4ba;
+    font-size: 2rem;
+    align-self: center;
+}
+.videoCard.active{
+    background-color: rgba(255, 255, 255, 0.352);
+}
+#PlayListCloseBTN{
+    font-size: 1rem;
+    width: 70%;
+    align-self: center;
+    cursor: pointer;
+    padding: 5px 8px;
+    border-radius: 10px;
+    border: 1px solid rgb(99, 2, 2);
+    color: rgb(243, 62, 62);
+    background-color: rgba(99, 2, 2, 0.247);
+    transition: 0.2s ease;
+}
+#PlayListCloseBTN:hover{
+    background-color: rgba(99, 2, 2, 0.588);
+    transition: 0.2s ease;
+}
+#minimizeButton{
+    display: none;
+}
+#maxmize{
+    font-size: 1rem;
+    position: fixed;
+    top: 10px;
+    width: 50%;
+    align-self: center;
+    cursor: pointer;
+    padding: 5px 8px;
+    border-radius: 10px;
+    border: 1px solid rgb(244, 119, 2);
+    color: rgb(244, 119, 2);
+    background-color: rgba(99, 54, 2, 0.247);
+    transition: 0.2s ease;
+}
+.curruntPLayedVideo{
+    position: fixed;
+    padding: 40px;
+    left: 2%;
+    top: 8%;
+    width: 1120px;
+    height: 630px;
+    z-index: 1001;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.curruntPLayedVideo iframe{
+    width: 90%;
+    height: 90%;
+}
+.viewCourseContainer{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    z-index: 1999;
+    background-color: rgba(0, 0, 0, 0.4); 
+    backdrop-filter: blur(10px);
+}
+
+
+.CoursePOPUPcontainer{
+    width: 100%;
+    height: 100%;
+    position: fixed;
+    z-index: 1009;
+}
+.addCoursePOPUP{
+    display: flex;
+    position: fixed;
+    top: 10%;
+    right: 50%;
+    transform: translateX(50%);
+    flex-direction: column;
+    padding: 20px;
+    align-items: center;
+    transition: 0.2s ease-in-out;
+}
+.addCoursePOPUP h4{
+    color: #FF7A00;
+    font-weight: 200;
+    font-size: 1.5rem;
+}
+.addCoursePOPUP input{
+    border-radius: 10px;
+    border: 1px solid #FF7A00;
+    background-color: #faa04b3e;
+    color: #F8FAFC;
+    font-size: 1.1rem;
+    padding: 10px 20px;
+    transition: 0.2s;
+}
+.addCoursePOPUP input:focus-visible{
+    outline: none;
+    border: 1px solid #ff5100;
+    transition: 0.2s;
+}
+.addCoursePOPUP:hover{
+    border: 1px solid #FF7A00;
+    transition: 0.2s ease-in-out;
+}
+.codeInputContainer{
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+.addCoursePOPUP button{
+    padding: 5px 10px;
+    border-radius: 10px;
+    font-size: 1.4rem;
+    border: 1px solid #FF7A00;
+    background-color: #FF7A00;
+    color: #F8FAFC;
+    cursor: pointer;
+    transition: 0.3s ease;
+}   
+.addCoursePOPUP button:hover{
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px #4e4e4e8a;
+    transition: 0.3s ease;
+}
+.addCoursePOPUP button:active{
+    transform: translateY(0);
+    box-shadow: 0 0 0 #4e4e4e8a;
+}
+#codePOPUPcloseBTN{
+    background-color: rgb(143, 1, 1);
+    border: 1px solid rgb(209, 5, 5);
+    position: absolute;
+    top: 5%;
+    right: 5%;
+}
+
+
+
+
+/* Focus part  */
+.Focus{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    margin-top: 1rem;
+}
+.timer , .stopwatch{
+    display: flex;
+    flex-direction: column;
+    width: 40%;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+.timer h3 , .stopwatch h3{
+    color: #E65100;
+    font-size: 1.5rem;
+}
+.timer p , .stopwatch p{
+    font-size: 3rem;
+    color: #F8FAFC ;
+}
+.timer-btns-container{
+    display: flex;
+    flex-direction: row;
+}
+.timer-btns-container button{
+    padding: 6px 16px;
+    border-radius: 10px;
+    margin-right: 1rem;
+    font-size: 1.5rem;
+    font-weight: 500;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    cursor: pointer;
+    background-color: #1e293b;
+    color: #94a3b8;
+    border: 1px solid #94a3b8;
+    transition: all 0.2s ease-in-out;
+}
+
+.timer-btns-container button:hover{
+    background-color: #07444a51;
+}
+
+
+/* Media quiries  */
+/* for phones */
+@media(max-width: 768px){
+    nav{
+        flex-direction: column-reverse;
+        padding: 10px;
+        margin: 0 auto;
+    }
+    .dash-nav-links{
+        flex-direction: column;
+        gap: 20px;
+    }
+    .settings-nav label{
+        font-size: 1.5rem;
+    }
+
+    .schedule{
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        width: 380px;
+        gap: 20px;
+    }
+    .schedule table{
+        max-width: 90%;
+        max-height: 50vh;
+        padding: 0;
+    }
+    .schedule tr,th,td{
+        font-size: 0.8rem;
+    }
+
+    .to-do-list{
+        width: 80%;
+    }
+
+
+    .courses{
+        flex-direction: column;
+        align-items: center;
+        width: 380px;
+        gap: 20px;
+    }
+
+    .registered-courses , .exploreCourses{
+        width: 70%;
+        max-height: fit-content;
+    }
+
+    .curruntPLayedVideo{
+        width: 280px;
+        height: 157px;
+        z-index: 1000;
+    }
+    #minimizeButton{
+        display: block;
+        width: 10%;
+        position: relative;
+        bottom: 25px;
+    }
+    .coursePlayList{
+        width: 50%;
+    }
+
+    .Focus{
+        flex-direction: column;
+        gap: 20px;
+        align-items: center;
+    }
+    .timer , .stopwatch{
+        width: 80%;
+    }
+    #tableEditBTN{
+        top: 33%;
+    }
+}   
+
