@@ -34,45 +34,68 @@ if (loginForm) {
     event.preventDefault();
     const formData = new FormData(loginForm);
     getFormData = Object.fromEntries(formData.entries());
+    let adminCheck = false;
     
-    let emailCheck = false;
-for (let i = 0; i < users.length; i++) {
-  console.log(users[i].pass);
-  if (users[i].email === getFormData.email){
-        if(users[i].pass === getFormData.password){
-          curruntUserIndex = i;
-          emailCheck = true;
-          break;
-        }
-      }
-    }
-    async function sendUserIndex() {
-      try{
-        const response = await fetch(`http://localhost:3000/CurruntLoggedInUserIndex/0`, {
+    if(getFormData.email === "admin@ctrl3elm.test" && getFormData.password === "0admin0"){
+      adminCheck = true;
+      async function adminIndexcall() {
+            try{
+                const response = await fetch(`http://localhost:3000/CurruntLoggedInUserIndex/0`, {
         method: "PATCH",
         headers: {
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
-          userIndex: curruntUserIndex
+          adminIndex: 0
         })
       });
-
-      const updatedUser = await response.json();
-      console.log(updatedUser);
-      }catch(error){
-        console.log(error);
-      }
+            }catch(error){
+                console.log(error);
+            }
+        }
+        adminIndexcall();
+      window.location.href = "../admin.html"
     }
-    if(emailCheck === false && dataCheck === true){
-      feedback.textContent = "Wrong Email or password";
-    }else if(dataCheck === false){
-      feedback.textContent = "Sorry, Our Service is unavliable right now";
-    }else{
-      feedback.textContent = "Account found";
-      sendUserIndex();
-      window.location.href = "../studentDashboard.html"; 
-    }    
+    let emailCheck = false;
+    if(adminCheck === false){
+      for (let i = 0; i < users.length; i++) {
+        console.log(users[i].pass);
+        if (users[i].email === getFormData.email){
+              if(users[i].pass === getFormData.password){
+                curruntUserIndex = i;
+                emailCheck = true;
+                break;
+              }
+            }
+          }
+          async function sendUserIndex() {
+            try{
+              const response = await fetch(`http://localhost:3000/CurruntLoggedInUserIndex/0`, {
+              method: "PATCH",
+              headers: {
+                "Content-Type": "application/json"
+              },
+              body: JSON.stringify({
+                userIndex: curruntUserIndex
+              })
+            });
+      
+            const updatedUser = await response.json();
+            console.log(updatedUser);
+            }catch(error){
+              console.log(error);
+            }
+          }
+          if(emailCheck === false && dataCheck === true){
+            feedback.textContent = "Wrong Email or password";
+          }else if(dataCheck === false){
+            feedback.textContent = "Sorry, Our Service is unavliable right now";
+          }else{
+            feedback.textContent = "Account found";
+            sendUserIndex();
+            window.location.href = "../studentDashboard.html"; 
+          }    
+    }
   });
 }
 
@@ -108,6 +131,7 @@ if (signupForm) {
       "username": getFormData.username,
       "email": getFormData.email,
       "pass": getFormData.password,
+      "status": "Active",
       "courses": [""],
       "tasks": [
         [],

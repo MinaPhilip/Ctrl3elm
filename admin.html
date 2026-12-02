@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Page</title>
+  <link rel="stylesheet" href="CSS/admin.css">
+</head>
+<body>
+
+  <!-- =====  Top Navbar ===== -->
+  <div class="top-nav">
+    <div class="logo">Ctrl3elm</div>
+    <!-- <button onclick="showTab('dashboard')">Dashboard</button>
+    <button onclick="showTab('users')">User Management</button>
+    <button onclick="showTab('content')">Content</button>
+    <button onclick="showTab('settings')">Settings</button> -->
+    <div class="admin-user">Admin User</div>
+
+<button class="logout-btn" onclick="logout()">
+    ⏻ Logout
+</button>
+  </div>
+
+
+  <!-- <div id="dashboard" class="tab">
+    <h2>Dashboard</h2>
+    <p>Coming soon</p>
+  </div> -->
+
+  <!-- ===== User Management Tab - Main Section ===== -->
+  <div id="users" class="tab">
+
+    <!-- Left: User Directory -->
+    <div id="left-panel">
+      <h2>User Directory</h2>
+      <p>Browse and manage platform users.</p>
+
+      <input id="searchInput" type="text" placeholder="Search users...">
+
+      <div class="filters">
+        <button>All</button>
+        <button>Active</button>
+        <button>Suspended</button>
+      </div>
+
+      <p>Showing users</p>
+
+      <!-- User list will be filled by JS -->
+      <div id="userList"></div>
+    </div>
+
+    <!-- Right: User Details & Actions -->
+    <div id="right-panel">
+      <h2>User Details & Actions</h2>
+      <p>Select a user to view and manage their account.</p>
+
+      <!-- User Data -->
+      <label>Full Name</label>
+      <input id="fullName" type="text" placeholder="Full Name">
+
+      <label>Email Address</label>
+      <input id="email" type="text" placeholder="Email">
+
+      <!-- <label>Role</label>
+      <select id="role">
+        <option>Student</option>
+        <option>Instructor</option>
+        <option>Admin</option>
+      </select> -->
+
+      <label>Account Status</label>
+      <select id="status">
+        <option value="Active">Active</option>
+        <option value="Suspended">Suspended</option>
+        <!-- <option>Pending</option> -->
+      </select>
+
+      <button id="saveUpdateBTN">Save Changes</button>
+      <!-- <button>Reset</button> -->
+
+      <!-- Enrolled Courses -->
+      <h3>Registered Courses</h3>
+      <div id="enrolledCourses"></div>
+
+      <!-- Available Courses -->
+      <h3>Available Courses</h3>
+      <div id="availableCourses"></div>
+    </div>
+
+  </div>
+
+  <!-- ===== 4. Other Tabs - Placeholder ===== -->
+  <div id="content" class="tab">
+    <h2>Content</h2>
+    <p>Coming soon</p>
+  </div>
+
+  <div id="settings" class="tab">
+    <h2>Settings</h2>
+    <p>Coming soon</p>
+  </div>
+
+  <script src="Scripts/admin.js"></script>
+</body>
+</html>
