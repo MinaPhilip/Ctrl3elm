@@ -1,0 +1,121 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background-color: #161822;
+  color: #ffffff;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+.disappear {
+  display: none !important;
+}
+
+.Focus {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: stretch;
+  gap: 20px;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.glass-card,
+.timer,
+.stopwatch {
+  background-color: #1e2230;
+  border: 1px solid #2e3446;
+  border-radius: 14px;
+  padding: 22px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  flex: 1;
+  min-width: 280px;
+  max-width: 380px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.timer-title {
+  color: #f97316;
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.timer-display {
+  font-size: 42px;
+  font-weight: 700;
+  color: #f8fafc;
+  letter-spacing: 2px;
+  margin: 14px 0 22px;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-btns-container {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  width: 100%;
+}
+
+.timer-btn {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  border: 1px solid transparent;
+}
+
+.timer-btn:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+.timer-btn:active {
+  transform: translateY(0);
+}
+
+.btn-start {
+  background-color: #1de9b6;
+  color: #0f172a;
+}
+
+.btn-start:hover {
+  background-color: #17c99c;
+}
+
+.btn-utility {
+  background-color: transparent;
+  color: #e2e8f0;
+  border-color: #3f475e;
+}
+
+.btn-utility:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: #64748b;
+}
+
+.btn-stop {
+  background-color: rgba(239, 68, 68, 0.12);
+  color: #f87171;
+  border-color: rgba(239, 68, 68, 0.35);
+}
+
+.btn-stop:hover {
+  background-color: #ef4444;
+  color: #ffffff;
+  border-color: #ef4444;
+}
