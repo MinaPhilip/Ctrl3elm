@@ -7,7 +7,8 @@
       "email": "user1@test.cc",
       "pass": "12345678",
       "courses": [
-        "Data mining"
+        "Data mining",
+        "Web Development"
       ],
       "tasks": [
         [
@@ -24,7 +25,7 @@
           "Tue task"
         ],
         [
-          "Wed task"
+          "Task 44"
         ],
         [
           "Task 14"
@@ -33,7 +34,7 @@
           "fri"
         ]
       ],
-      "id": "PPHgFk9srjE"
+      "id": "_rZDpbzrcmQ"
     },
     {
       "userID": "0002",
@@ -46,7 +47,9 @@
       ],
       "tasks": [
         [],
-        [],
+        [
+          "Task sun"
+        ],
         [],
         [],
         [],
@@ -66,14 +69,14 @@
       ],
       "tasks": [
         [
-        [],
-        [],
-        [],
-        [],
-        [],
-        [],
-        []
-      ]
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ]
       ],
       "id": "CH09zMUXI8Y"
     },
@@ -88,16 +91,16 @@
       ],
       "tasks": [
         [
-        [],
-        [],
-        [],
-        [],
-        [],
-        [],
-        []
-      ]
+          [],
+          [],
+          [],
+          [],
+          [],
+          [],
+          []
+        ]
       ],
-      "id": "ixvITs2jmVA"
+      "id": "T-DTBTi6uF0"
     }
   ],
   "coursesCardData": [
@@ -111,7 +114,9 @@
         "CTweb00002",
         "CTweb00003"
       ],
-      "usedCodes": [],
+      "usedCodes": [
+        ""
+      ],
       "id": "uhMdpktMnWM"
     },
     {
@@ -124,7 +129,9 @@
         "CTdb00002",
         "CTdb00003"
       ],
-      "usedCodes": [],
+      "usedCodes": [
+        ""
+      ],
       "id": "97p8pjJtEZQ"
     },
     {
@@ -137,7 +144,9 @@
         "CTdm00002",
         "CTdm00003"
       ],
-      "usedCodes": [],
+      "usedCodes": [
+        ""
+      ],
       "id": "qDP_z0bEu0Q"
     }
   ],
@@ -200,7 +209,7 @@
   "CurruntLoggedInUserIndex": [
     {
       "id": "0",
-      "userIndex": 2
+      "userIndex": 0
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

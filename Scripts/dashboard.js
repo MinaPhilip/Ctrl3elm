@@ -19,22 +19,27 @@ async function loadAllData() {
         let getFUllcourseData = await coursesData.json();
         coursesDataBase = getFUllcourseData[0];
         let logInInfo = await login.json();
-        console.log(logInInfo[0].userIndex);
+        // console.log(logInInfo[0].userIndex);
+        
 
+        if((logInInfo[0].userIndex) === -1){
+            window.location.href = "auth/login.html"
+        }
         currentLoggenInUser = users[logInInfo[0].userIndex];
         let usernameTEXT = document.getElementById("username");
         usernameTEXT.textContent = currentLoggenInUser.username;
         exploreCoursesDisplay();
-        loadingBox.forEach(element => {
-        element.classList.add("disappear");
         myCoursesLoading ();
-        displayTable();
-        showAllTasksFromData()
+        loadingBox.forEach(element => {
+            element.classList.add("disappear");
     })
-    }catch(error){ 
-        console.log(error);
-    }
+        displayTable();
+        showAllTasksFromData();
+}catch(error){ 
+    console.log(error);
 }
+}
+// showAllTasksFromData();
 loadAllData();
 
 // For loading animation
@@ -131,6 +136,32 @@ let loadingBox = document.querySelectorAll(".sk-chase");
 //         {title: "Data ware house building" , desc: "Lecture 10" , url: "https://www.youtube.com/embed/ihEPxRD85_I?si=3O6geG-RaYAqkm2M"}
 //     ]
 // }
+
+
+// Log out script
+let logOutBTN = document.getElementById("logOutBTN");
+logOutBTN.addEventListener("click" , ()=>{
+    if((window.confirm("Are you sure to log out ?")) === true){
+        
+        async function saveLogoutIndex() {
+            try{
+                const response = await fetch(`http://localhost:3000/CurruntLoggedInUserIndex/0`, {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          userIndex: -1
+        })
+      });
+            }catch(error){
+                console.log(error);
+            }
+        }
+        saveLogoutIndex();
+    }
+    window.location.href= "auth/login.html";
+});
 
 
 
@@ -460,30 +491,58 @@ closePOPUPbtn.addEventListener("click" , ()=> {
 courseCards.forEach(card => {
     card.addEventListener("click", addCourse);
 });
+
 codeConfirmBTN.addEventListener("click" , ()=>{
     let enteredCode = codeInput.value;
     let codeCheckFor = false;
+    let codeCheckForUSED = false;
     coursesCardData.forEach(course => {
+        course.usedCodes.forEach(usedcode => {
+            if(usedcode === enteredCode){
+                codeCheckForUSED = true;
+            }
+        });
         if(course.name === courseTitle){
             course.codes.forEach(code => {
                 console.log(code);
                 console.log(enteredCode);
                 let courseAlreadyCheck = false;
-                if(code === enteredCode){
+                if(code === enteredCode && codeCheckForUSED === false){
                     codeCheckFor = true;
                     currentLoggenInUser.courses.forEach(element => {
                         if(courseTitle === element){
                             courseAlreadyCheck = true;
                         }
                     });
-                    if(courseAlreadyCheck === false){
+                    if(courseAlreadyCheck === false && codeCheckForUSED === false){
                         currentLoggenInUser.courses.push(courseTitle);
                         addPopup.classList.add("disappear");
                         popupContainer.classList.add("disappear");
-                        window.alert("Course added succussfully!")
+                        window.alert("Course added succussfully!");
                         myCoursesLoading();
+                        // coursesCardData[0].usedcode.push(enteredCode);
                         codeInput.value = "";
-                    }else{
+                        async function saveNewAddedCourses(){
+                            try{
+                                const response = await fetch(`http://localhost:3000/users/${currentLoggenInUser.id}` , {
+                                    method: "PATCH",
+                                    headers: {
+                                        "Content-Type": "application/json" },
+                                    body: JSON.stringify({
+                                        courses: currentLoggenInUser.courses
+                                    })
+                                })
+                            }catch(error){
+                                console.log(error);
+                            }
+                        }
+                        saveNewAddedCourses();
+                    }else if(codeCheckForUSED === true){
+                        window.alert("This code is used before");
+                        addPopup.classList.add("disappear");
+                        popupContainer.classList.add("disappear");
+                        codeInput.value = "";
+                    }else{  
                         window.alert("Course already added");
                         addPopup.classList.add("disappear");
                         popupContainer.classList.add("disappear");
@@ -534,6 +593,7 @@ taskAddBTN.addEventListener("click" , ()=> {
         let taskPlaceInTable = "";
         let tasksWritten = "";
         let userSavedTasks = currentLoggenInUser.tasks;
+
         switch (day) {
             case "1":
                 taskPlaceInTable = document.getElementById("task1");
@@ -688,12 +748,30 @@ taskAddBTN.addEventListener("click" , ()=> {
                 addTaskPOPUP.classList.add("disappear");
                 break;
         }
+
+        async function saveNewTasks() {
+            try {
+                const response = await fetch(`http://localhost:3000/users/${currentLoggenInUser.id}` , {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          tasks : currentLoggenInUser.tasks
+        })
+      }); 
+            } catch (error) {
+                console.log(error);
+            }
+        }
+        saveNewTasks();
+
     }else{
         window.alert("Cannot add empty tasks!")
         addTaskPOPUP.classList.add("disappear");
     }
     
-})
+});
 
 // For loading tasks in the To do list
 // day already declared up 
@@ -701,7 +779,7 @@ taskAddBTN.addEventListener("click" , ()=> {
 function showAllTasksFromData(){
     let tasksWritten = "";
     let toDoContainer = document.getElementById("todoTasksInner");
-    let allTodaytasks = currentLoggenInUser.tasks[0];
+    let allTodaytasks = "";
     let taskPlaceInTable = "";
     switch (dayOfWeek) {
         case 0:
@@ -895,6 +973,7 @@ function displayTable(){
                 taskPlaceInTable.insertAdjacentHTML('beforeend' , tasksWritten);
             });
 
+  
 }
 
     
@@ -915,16 +994,15 @@ toDoContainer.addEventListener("change" , (event)=>{
     console.log(currentLoggenInUser.tasks[today][0]);
     console.log(taskIndex);
     displayTable();
-    let IDforCurruntuser = currentLoggenInUser.userID;
     async function editTasksinData(){
         try{
-            const response = await fetch("http://localhost:3000/users/${IDforCurruntuser}" ,{
+            const response = await fetch(`http://localhost:3000/users/${currentLoggenInUser.id}` ,{
                 method: "PATCH",
                 headers: {
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    courses : currentLoggenInUser.courses
+                    tasks : currentLoggenInUser.tasks
                 })
         });
 
@@ -936,4 +1014,5 @@ toDoContainer.addEventListener("change" , (event)=>{
             console.log(error);
         }
     }
+    editTasksinData();
 })

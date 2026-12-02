@@ -1,11 +1,13 @@
 // getting users data from the server 
 let users = [];
 let curruntUserIndex = "";
+let dataCheck = false;
 async function getUsers(){
     try{
         const response = await fetch ("http://localhost:3000/users");
         users = await response.json();
         console.log(users);
+        dataCheck = true;
         
     }catch(error){
         console.log(error);
@@ -57,13 +59,15 @@ for (let i = 0; i < users.length; i++) {
       });
 
       const updatedUser = await response.json();
-    console.log("Successfully updated user courses:", updatedUser);
+      console.log(updatedUser);
       }catch(error){
         console.log(error);
       }
     }
-    if(emailCheck === false){
+    if(emailCheck === false && dataCheck === true){
       feedback.textContent = "Wrong Email or password";
+    }else if(dataCheck === false){
+      feedback.textContent = "Sorry, Our Service is unavliable right now";
     }else{
       feedback.textContent = "Account found";
       sendUserIndex();
@@ -116,7 +120,7 @@ if (signupForm) {
       ]
     }
 
-    if(userNameCheck === true){
+    if(userNameCheck === true && dataCheck === true){
       async function addingNewUser() {
         try{
           const response = await fetch("http://localhost:3000/users", {
@@ -130,14 +134,18 @@ if (signupForm) {
           console.log(error);
         }
       }
+      feedback.style.color = "#9fe6bd";
+      feedback.textContent = "Account Created !";
       addingNewUser();
-      window.location.href = "login.html"; 
+      setTimeout(() => {
+        window.location.href = "login.html"; 
+      }, 1000);
+    }else if(dataCheck === false){
+      feedback.textContent = "Sorry, Our Service is unavliable right now!";
     }else{
       feedback.textContent = "Username is already used.";
     }
 
-    feedback.style.color = "#9fe6bd";
-    feedback.textContent = "Details look good — connect your authentication backend to create the account.";
   });
 }
 
