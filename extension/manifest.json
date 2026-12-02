@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Ctrl3elm Timer",
+  "version": "1.0",
+  "description": "Focus Timer for Ctrl3elm",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "icons": {
+  "16": "ctrl3elmicon.png",
+  "48": "ctrl3elmicon.png",
+  "128": "ctrl3elmicon.png"
+},
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Ctrl3elm Timer"
+  }
+}

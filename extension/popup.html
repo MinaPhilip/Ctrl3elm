@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <section class="Focus" id="Focus">
+    <!-- Pomodoro Timer Card -->
+    <div class="timer glass-card">
+      <h3 class="timer-title">Pomodoro Timer</h3>
+      <p class="timer-display">
+        <span id="TimerHours">00</span>:<span id="TimerMins">25</span>:<span id="TimerSecs">00</span>
+      </p>
+      <div class="timer-btns-container">
+        <button class="timer-btn btn-start" id="pomodoroStartBtn">Start</button>
+        <button class="timer-btn btn-utility" id="pomodoroEditBtn">Edit</button>
+        <button class="timer-btn btn-stop" id="pomodoroStopBtn">Stop</button>
+      </div>
+    </div>
+
+    <!-- Stopwatch Card -->
+    <div class="stopwatch glass-card">
+      <h3 class="timer-title">Stop Watch</h3>
+      <p class="timer-display">
+        <span id="swHours">00</span>:<span id="swMins">00</span>:<span id="swSecs">00</span>
+      </p>
+      <div class="timer-btns-container">
+        <button class="timer-btn btn-start" id="swStartBtn">Start</button>
+        <button class="timer-btn btn-utility" id="swResetBtn">Reset</button>
+        <button class="timer-btn btn-stop" id="swStopBtn">Stop</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>
