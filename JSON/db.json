@@ -105,6 +105,28 @@
         ]
       ],
       "id": "T-DTBTi6uF0"
+    },
+    {
+      "userID": 5,
+      "name": "mina philip",
+      "username": "mina_philip",
+      "email": "mina@gmail.com",
+      "pass": "12345678",
+      "status": "Active",
+      "courses": [
+        "",
+        "Web Development"
+      ],
+      "tasks": [
+        [],
+        [],
+        [],
+        [],
+        [],
+        [],
+        []
+      ],
+      "id": "QCi-aH0azpc"
     }
   ],
   "coursesCardData": [
@@ -114,6 +136,7 @@
       "desc": "Learn how to make webpages and websites from scratch.",
       "img": "Images/web_dev_course.jpe",
       "codes": [
+        "mina123",
         "CTweb00001",
         "CTweb00002",
         "CTweb00003"
